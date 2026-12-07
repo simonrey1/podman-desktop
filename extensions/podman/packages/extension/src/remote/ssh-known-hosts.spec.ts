@@ -26,7 +26,7 @@ import * as extensionApi from '@podman-desktop/api';
 import { generatePrivateKey, type Key, parseKey } from 'sshpk';
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { KnownHostKeys, lookupKnownHostKeys } from './ssh-known-hosts';
+import { KnownHostKeys, knownHostsAddress, lookupKnownHostKeys } from './ssh-known-hosts';
 
 vi.mock(import('node:fs'));
 vi.mock(import('node:os'));
@@ -156,6 +156,18 @@ describe('KnownHostKeys', () => {
   });
 });
 
+describe('knownHostsAddress', () => {
+  test.each([
+    { host: 'server.example', port: 22, expected: 'server.example' },
+    { host: 'server.example', port: Number.NaN, expected: 'server.example' },
+    { host: 'server.example', port: 2222, expected: '[server.example]:2222' },
+    { host: '2001:db8::1', port: 22, expected: '2001:db8::1' },
+    { host: '2001:db8::1', port: 2222, expected: '[2001:db8::1]:2222' },
+  ])('records $host on port $port as $expected', ({ host, port, expected }) => {
+    expect(knownHostsAddress(host, port)).toBe(expected);
+  });
+});
+
 describe('lookupKnownHostKeys', () => {
   const knownHostsPath = join('home', '.ssh', 'known_hosts');
 
@@ -163,23 +175,22 @@ describe('lookupKnownHostKeys', () => {
     vi.mocked(homedir).mockReturnValue('home');
   });
 
-  test.each([
-    { host: 'server.example', port: 22, hostAddress: 'server.example' },
-    { host: 'server.example', port: Number.NaN, hostAddress: 'server.example' },
-    { host: 'server.example', port: 2222, hostAddress: '[server.example]:2222' },
-    { host: '[2001:db8::1]', port: 22, hostAddress: '2001:db8::1' },
-    { host: '[2001:db8::1]', port: 2222, hostAddress: '[2001:db8::1]:2222' },
-  ])('looks up $host on port $port as $hostAddress', async ({ host, port, hostAddress }) => {
+  test('looks up the host with ssh-keygen', async () => {
     vi.mocked(extensionApi.process.exec).mockResolvedValue({
       command: 'ssh-keygen',
-      stdout: `${hostAddress} ${ed25519.line}\n`,
+      stdout: `[server.example]:2222 ${ed25519.line}\n`,
       stderr: '',
     });
 
-    const keys = await lookupKnownHostKeys(host, port);
+    const keys = await lookupKnownHostKeys('server.example', 2222);
 
-    expect(extensionApi.process.exec).toHaveBeenCalledWith('ssh-keygen', ['-F', hostAddress, '-f', knownHostsPath]);
-    expect(keys.hostAddress).toBe(hostAddress);
+    expect(extensionApi.process.exec).toHaveBeenCalledWith('ssh-keygen', [
+      '-F',
+      '[server.example]:2222',
+      '-f',
+      knownHostsPath,
+    ]);
+    expect(keys.hostAddress).toBe('[server.example]:2222');
     expect(keys.check(ed25519.blob)).toBe('trusted');
   });
 

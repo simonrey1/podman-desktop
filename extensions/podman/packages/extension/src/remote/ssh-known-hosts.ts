@@ -106,13 +106,19 @@ export class KnownHostKeys {
 }
 
 /**
+ * The name under which known_hosts records a host: `host` on the default port, `[host]:port` otherwise.
+ * Same format as OpenSSH's `put_host_port()` and Go's `knownhosts.Normalize()`.
+ */
+export function knownHostsAddress(host: string, port: number): string {
+  return port && port !== 22 ? `[${host}]:${port}` : host;
+}
+
+/**
  * Looks up the keys recorded for a host in `~/.ssh/known_hosts`.
  * The lookup is delegated to `ssh-keygen -F` so that hashed host names and host patterns are matched by OpenSSH itself.
  */
 export async function lookupKnownHostKeys(host: string, port: number): Promise<KnownHostKeys> {
-  // known_hosts stores IPv6 addresses without brackets, and non-default ports as [host]:port
-  const hostname = host.replace(/^\[(.*)\]$/, '$1');
-  const hostAddress = port && port !== 22 ? `[${hostname}]:${port}` : hostname;
+  const hostAddress = knownHostsAddress(host, port);
   const knownHostsPath = join(homedir(), '.ssh', 'known_hosts');
 
   try {
