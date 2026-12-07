@@ -22,6 +22,8 @@ import type { ProviderConnectionStatus } from '@podman-desktop/api';
 import type { ConnectConfig } from 'ssh2';
 import { Client } from 'ssh2';
 
+import type { KnownHostKeys, SshKnownHosts } from './ssh-known-hosts';
+
 export class PodmanRemoteSshTunnel {
   #sshConfig: ConnectConfig;
 
@@ -48,6 +50,7 @@ export class PodmanRemoteSshTunnel {
     private privateKey: string | undefined,
     private remotePath: string,
     private localPath: string,
+    private knownHosts: SshKnownHosts,
   ) {
     this.#sshConfig = {
       host: this.host,
@@ -108,7 +111,7 @@ export class PodmanRemoteSshTunnel {
     return this.#status;
   }
 
-  connect(): void {
+  async connect(): Promise<void> {
     this.#reconnect = true;
     this.#listening = false;
     this.#client = new Client();
@@ -169,13 +172,11 @@ export class PodmanRemoteSshTunnel {
           console.error('Server error:', err);
         });
       })
-      .connect(this.#sshConfig);
-
-    this.#client.on('error', err => {
-      console.error('SSH connection error:', err);
-      this.#status = 'unknown';
-      this.handleReconnect();
-    });
+      .on('error', err => {
+        console.error('SSH connection error:', err);
+        this.#status = 'unknown';
+        this.handleReconnect();
+      });
 
     this.#client.on('end', () => {
       this.#status = 'stopped';
@@ -186,6 +187,43 @@ export class PodmanRemoteSshTunnel {
       this.#status = 'stopped';
       this.handleReconnect();
     });
+
+    const client = this.#client;
+    // known_hosts is read on every attempt, so that fixing it is picked up by the next reconnect
+    let knownHostKeys: KnownHostKeys;
+    try {
+      knownHostKeys = await this.knownHosts.lookup(this.host, this.port);
+    } catch (error: unknown) {
+      console.error(`Unable to look up the SSH host key of ${this.host} in known_hosts:`, error);
+      this.#status = 'unknown';
+      this.handleReconnect();
+      return;
+    }
+
+    // the tunnel may have been disconnected or reconnected during the lookup
+    if (this.#client === client && this.#reconnect) {
+      client.connect(this.#connectConfig(knownHostKeys));
+    }
+  }
+
+  #connectConfig(knownHostKeys: KnownHostKeys): ConnectConfig {
+    return {
+      ...this.#sshConfig,
+      hostVerifier: (key: Buffer): boolean => this.verifyHostKey(knownHostKeys, key),
+      algorithms: { serverHostKey: knownHostKeys.getHostKeyAlgorithms() },
+    };
+  }
+
+  // Reject keys that differ from the ones recorded in known_hosts, accept unknown hosts like before
+  protected verifyHostKey(knownHostKeys: KnownHostKeys, key: Buffer): boolean {
+    const status = knownHostKeys.check(key);
+    if (status === 'changed' || status === 'revoked') {
+      console.error(
+        `Refusing to connect: the SSH host key of ${this.host} is ${status === 'changed' ? 'different from the one recorded' : 'revoked'} in ~/.ssh/known_hosts`,
+      );
+      return false;
+    }
+    return true;
   }
 
   handleReconnect(): void {
@@ -193,7 +231,7 @@ export class PodmanRemoteSshTunnel {
     if (this.#reconnect && !this.#reconnectTimeout) {
       this.#reconnectTimeout = setTimeout(() => {
         this.#reconnectTimeout = undefined;
-        this.connect();
+        this.connect().catch((error: unknown) => console.error('SSH reconnection error:', error));
       }, 30000);
     }
   }

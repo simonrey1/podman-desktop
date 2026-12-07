@@ -48,6 +48,7 @@ import { HyperVPrep } from '/@/platforms/windows/hyperv-prep';
 import { HyperVPrepOnboarding } from '/@/platforms/windows/hyperv-prep-onboarding';
 import { WSLPodmanVersionNotification } from '/@/platforms/windows/wsl-podman-version-notification';
 import { PodmanProvider } from '/@/providers/podman-provider';
+import { SshKnownHosts } from '/@/remote/ssh-known-hosts';
 import { ExtensionNotifications } from '/@/utils/notifications';
 import { PodmanBinary } from '/@/utils/podman-binary';
 import { PodmanMachineLifecycle } from '/@/utils/podman-machine-lifecycle';
@@ -96,6 +97,7 @@ export class InversifyBinding {
     this.#inversifyContainer.bind(PodmanProvider).toSelf().inSingletonScope();
     this.#inversifyContainer.bind(RosettaProvisioner).toSelf().inSingletonScope();
     this.#inversifyContainer.bind(ExtensionNotifications).toSelf().inSingletonScope();
+    this.#inversifyContainer.bind(SshKnownHosts).toSelf().inSingletonScope();
 
     if (envAPI.isWindows) {
       this.#inversifyContainer.bind(Installer).to(WinInstaller).inSingletonScope();

@@ -69,6 +69,7 @@ import { WslHelper } from './helpers/wsl-helper';
 import { InversifyBinding } from './inject/inversify-binding';
 import { PodmanInstall } from './installer/podman-install';
 import { PodmanRemoteConnections } from './remote/podman-remote-connections';
+import { SshKnownHosts } from './remote/ssh-known-hosts';
 import { ExtensionNotifications } from './utils/notifications';
 import { getPodmanCli } from './utils/podman-cli';
 import { PodmanConfiguration } from './utils/podman-configuration';
@@ -141,6 +142,7 @@ let wslEnabled = false;
 let wslWarningShown = false;
 
 let extensionNotifications: ExtensionNotifications;
+let sshKnownHosts: SshKnownHosts;
 let podmanRemoteConnections: PodmanRemoteConnections | undefined;
 
 export function isIncompatibleMachineOutput(output: string | undefined): boolean {
@@ -1448,6 +1450,7 @@ export async function initInversify(
   podmanMachineLifecycle = inversifyContainer.get(PodmanMachineLifecycle);
   socketCompatibility = inversifyContainer.get(SocketCompatibility, { optional: true });
   extensionNotifications = inversifyContainer.get(ExtensionNotifications);
+  sshKnownHosts = inversifyContainer.get(SshKnownHosts);
   const podmanProvider = await inversifyContainer.getAsync(PodmanProvider);
 
   return { podmanInstall, winPlatform, podmanProvider };
@@ -1724,7 +1727,7 @@ export async function start(
 
   // Initialize remote connections before machine monitoring so hasConnections()
   // is populated before the first updateMachines() call
-  podmanRemoteConnections = new PodmanRemoteConnections(extensionContext, provider);
+  podmanRemoteConnections = new PodmanRemoteConnections(extensionContext, provider, sshKnownHosts);
   await podmanRemoteConnections.start();
 
   // Podman Machine support is on macOS, Windows and Linux

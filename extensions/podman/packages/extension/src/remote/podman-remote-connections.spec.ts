@@ -20,7 +20,11 @@ import * as extensionApi from '@podman-desktop/api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { PodmanRemoteConnections } from './podman-remote-connections';
-import type { PodmanRemoteSshTunnel } from './podman-remote-ssh-tunnel';
+import { PodmanRemoteSshTunnel } from './podman-remote-ssh-tunnel';
+import { SshKnownHosts } from './ssh-known-hosts';
+
+vi.mock(import('./podman-remote-ssh-tunnel'));
+vi.mock(import('./ssh-known-hosts'));
 
 const extensionContext = {} as extensionApi.ExtensionContext;
 
@@ -58,7 +62,7 @@ test('should do nothing if the configuration is disabled', async () => {
   vi.mocked(extensionApi.configuration.getConfiguration).mockReturnValue({
     get: () => false,
   } as unknown as extensionApi.Configuration);
-  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider);
+  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider, new SshKnownHosts());
 
   // spy createTunnel method
   const spyCreateTunnel = vi.spyOn(podmanRemoteConnections, 'createTunnel');
@@ -83,7 +87,7 @@ test('should check connections if configuration is enabled', async () => {
   vi.mocked(extensionApi.configuration.getConfiguration).mockReturnValue({
     get: () => true,
   } as unknown as extensionApi.Configuration);
-  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider);
+  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider, new SshKnownHosts());
 
   // mock exec method for listing podman system connections
   vi.mocked(extensionApi.process.exec).mockResolvedValue({
@@ -110,7 +114,7 @@ test('should check connections if configuration is enabled', async () => {
 });
 
 test('hasConnections should return false when no connections exist', () => {
-  const remoteConnections = new TestPodmanRemoteConnections(extensionContext, provider);
+  const remoteConnections = new TestPodmanRemoteConnections(extensionContext, provider, new SshKnownHosts());
   expect(remoteConnections.hasConnections()).toBe(false);
 });
 
@@ -126,7 +130,7 @@ test('hasConnections should return true after remote connections are registered'
     subscriptions: [],
   } as unknown as extensionApi.ExtensionContext;
 
-  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider);
+  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider, new SshKnownHosts());
 
   vi.spyOn(remoteConnections, 'readPrivateKey').mockResolvedValue('fake-key');
   vi.spyOn(remoteConnections, 'createTunnel').mockReturnValue({
@@ -163,7 +167,7 @@ test('should skip broken connection and still register valid ones', async () => 
     subscriptions: [],
   } as unknown as extensionApi.ExtensionContext;
 
-  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider);
+  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider, new SshKnownHosts());
 
   vi.spyOn(remoteConnections, 'readPrivateKey').mockImplementation(async (identity?: string) => {
     if (identity === '/tmp/broken-key') {
@@ -211,7 +215,7 @@ test('should register a connection with a missing Identity via the ssh-agent (no
     subscriptions: [],
   } as unknown as extensionApi.ExtensionContext;
 
-  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider);
+  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider, new SshKnownHosts());
 
   // spy on the real readPrivateKey to prove it is not reading any key file
   const readPrivateKeySpy = vi.spyOn(remoteConnections, 'readPrivateKey');
@@ -264,7 +268,7 @@ test('should disconnect tunnel if registration fails after connect', async () =>
     subscriptions: [],
   } as unknown as extensionApi.ExtensionContext;
 
-  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider);
+  const remoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider, new SshKnownHosts());
 
   vi.spyOn(remoteConnections, 'readPrivateKey').mockResolvedValue('fake-key');
   const mockDisconnect = vi.fn();
@@ -291,6 +295,42 @@ test('should disconnect tunnel if registration fails after connect', async () =>
   expect(remoteConnections.hasConnections()).toBe(false);
 });
 
+test('should not register a connection whose tunnel cannot be configured', async () => {
+  vi.mocked(extensionApi.configuration.getConfiguration).mockReturnValue({
+    get: () => true,
+  } as unknown as extensionApi.Configuration);
+  const registerContainerProviderConnection = vi.fn();
+  const sshKnownHosts = new SshKnownHosts();
+  const remoteConnections = new TestPodmanRemoteConnections(
+    extensionContext,
+    { registerContainerProviderConnection } as unknown as extensionApi.Provider,
+    sshKnownHosts,
+  );
+  vi.mocked(PodmanRemoteSshTunnel.prototype.connect).mockRejectedValue(new Error('Cannot parse privateKey'));
+  vi.mocked(extensionApi.process.exec).mockResolvedValue({
+    command: 'podman',
+    stdout: JSON.stringify([
+      { IsMachine: false, URI: 'ssh://user@192.168.1.5:22/run/podman/podman.sock', Name: 'InvalidKeyRemote' },
+    ]),
+    stderr: '',
+  });
+
+  await remoteConnections.refreshRemoteConnections();
+
+  expect(PodmanRemoteSshTunnel).toHaveBeenCalledWith(
+    '192.168.1.5',
+    22,
+    'user',
+    undefined,
+    '/run/podman/podman.sock',
+    expect.any(String),
+    sshKnownHosts,
+  );
+  expect(PodmanRemoteSshTunnel.prototype.disconnect).toHaveBeenCalledOnce();
+  expect(registerContainerProviderConnection).not.toHaveBeenCalled();
+  expect(remoteConnections.hasConnections()).toBe(false);
+});
+
 test('should check connections if configuration is enabled and a system connection', async () => {
   vi.mocked(extensionApi.configuration.getConfiguration).mockReturnValue({
     get: () => true,
@@ -303,7 +343,7 @@ test('should check connections if configuration is enabled and a system connecti
     subscriptions: [],
   } as unknown as extensionApi.ExtensionContext;
 
-  const podmanRemoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider);
+  const podmanRemoteConnections = new TestPodmanRemoteConnections(mockContext, mockProvider, new SshKnownHosts());
 
   // mock readPrivateKey
   vi.spyOn(podmanRemoteConnections, 'readPrivateKey').mockResolvedValue('file');
@@ -358,7 +398,7 @@ test('stop should cancel the recurring monitoring timer', async () => {
     get: () => true,
   } as unknown as extensionApi.Configuration);
 
-  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider);
+  const podmanRemoteConnections = new TestPodmanRemoteConnections(extensionContext, provider, new SshKnownHosts());
 
   // no remote connections, so start() completes without creating any tunnel
   vi.mocked(extensionApi.process.exec).mockResolvedValue({

@@ -24,13 +24,25 @@ import { join } from 'node:path';
 
 import { Client, type ConnectConfig, Server } from 'ssh2';
 import { generatePrivateKey } from 'sshpk';
-import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, assert, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 
 import { PodmanRemoteSshTunnel } from './podman-remote-ssh-tunnel';
+import { type HostKeyStatus, KnownHostKeys, SshKnownHosts } from './ssh-known-hosts';
+
+// ssh2 is not automocked: 'should be able to connect' runs a real SSH server, which is not exported by an automocked ssh2
+vi.mock(import('./ssh-known-hosts'));
+
+let knownHosts: SshKnownHosts;
+let knownHostKeys: KnownHostKeys;
 
 beforeEach(() => {
   vi.resetAllMocks();
   vi.restoreAllMocks();
+  console.error = vi.fn();
+  knownHostKeys = new KnownHostKeys([]);
+  vi.mocked(KnownHostKeys.prototype.check).mockReturnValue('unknown');
+  knownHosts = new SshKnownHosts();
+  vi.mocked(SshKnownHosts.prototype.lookup).mockResolvedValue(knownHostKeys);
 });
 
 afterEach(() => {
@@ -49,6 +61,10 @@ class TestPodmanRemoteSshTunnel extends PodmanRemoteSshTunnel {
 
   registerSocketErrorHandler(socket: EventEmitter, peerSocket: { end(): unknown }, side: 'local' | 'remote'): void {
     super.registerSocketErrorHandler(socket, peerSocket, side);
+  }
+
+  verifyHostKey(knownHostKeys: KnownHostKeys, key: Buffer): boolean {
+    return super.verifyHostKey(knownHostKeys, key);
   }
 }
 
@@ -126,9 +142,10 @@ test('should be able to connect', async () => {
     dummyKey,
     socketOrNpipePathRemote,
     socketOrNpipePathLocal,
+    knownHosts,
   );
 
-  podmanRemoteSshTunnel.connect();
+  await podmanRemoteSshTunnel.connect();
 
   // wait authenticated and connected
   await vi.waitFor(() => expect(connected && authenticated && podmanRemoteSshTunnel.isListening()).toBeTruthy());
@@ -146,7 +163,7 @@ test('should be able to connect', async () => {
   npipeServer.close();
 });
 
-test('disconnect should clear pending reconnect timeout', () => {
+test('disconnect should clear pending reconnect timeout', async () => {
   vi.useFakeTimers();
   vi.spyOn(Client.prototype, 'connect').mockReturnThis();
 
@@ -157,10 +174,11 @@ test('disconnect should clear pending reconnect timeout', () => {
     '',
     '/tmp/remote.sock',
     '/tmp/local.sock',
+    knownHosts,
   );
   const connectSpy = vi.spyOn(podmanRemoteSshTunnel, 'connect');
 
-  podmanRemoteSshTunnel.connect();
+  await podmanRemoteSshTunnel.connect();
   podmanRemoteSshTunnel.handleReconnect();
   podmanRemoteSshTunnel.disconnect();
 
@@ -168,9 +186,106 @@ test('disconnect should clear pending reconnect timeout', () => {
   expect(connectSpy).toHaveBeenCalledTimes(1);
 });
 
+function createTunnel(port = 2222, privateKey = dummyKey): TestPodmanRemoteSshTunnel {
+  return new TestPodmanRemoteSshTunnel(
+    'server.example',
+    port,
+    'foo',
+    privateKey,
+    '/tmp/remote.sock',
+    '/tmp/local.sock',
+    knownHosts,
+  );
+}
+
+test('connects with a host verifier and the algorithms of the keys recorded in known_hosts', async () => {
+  const connectSpy = vi.spyOn(Client.prototype, 'connect').mockReturnThis();
+  vi.mocked(KnownHostKeys.prototype.getHostKeyAlgorithms).mockReturnValue(['ssh-ed25519']);
+  vi.mocked(KnownHostKeys.prototype.check).mockReturnValue('trusted');
+  const key = Buffer.from('host-key');
+
+  await createTunnel().connect();
+
+  expect(SshKnownHosts.prototype.lookup).toHaveBeenCalledWith('server.example', 2222);
+  expect(connectSpy).toHaveBeenCalledOnce();
+  const config = connectSpy.mock.calls[0]?.[0];
+  expect(config?.privateKey).toBe(dummyKey);
+  expect(config?.algorithms?.serverHostKey).toEqual(['ssh-ed25519']);
+  const hostVerifier: unknown = config?.hostVerifier;
+  assert(typeof hostVerifier === 'function');
+  expect(hostVerifier(key)).toBe(true);
+  expect(KnownHostKeys.prototype.check).toHaveBeenCalledWith(key);
+});
+
+test.each<{ status: HostKeyStatus; accepted: boolean }>([
+  { status: 'trusted', accepted: true },
+  { status: 'unknown', accepted: true },
+  { status: 'changed', accepted: false },
+  { status: 'revoked', accepted: false },
+])('a host key that is $status is accepted: $accepted', ({ status, accepted }) => {
+  vi.mocked(KnownHostKeys.prototype.check).mockReturnValue(status);
+
+  expect(createTunnel().verifyHostKey(knownHostKeys, Buffer.from('host-key'))).toBe(accepted);
+  expect(console.error).toHaveBeenCalledTimes(accepted ? 0 : 1);
+});
+
+test('logs why a host key is refused', () => {
+  vi.mocked(KnownHostKeys.prototype.check).mockReturnValue('changed');
+
+  createTunnel().verifyHostKey(knownHostKeys, Buffer.from('host-key'));
+
+  expect(console.error).toHaveBeenCalledWith(
+    'Refusing to connect: the SSH host key of server.example is different from the one recorded in ~/.ssh/known_hosts',
+  );
+});
+
+test('does not connect and retries later when known_hosts cannot be read', async () => {
+  vi.useFakeTimers();
+  const connectSpy = vi.spyOn(Client.prototype, 'connect').mockReturnThis();
+  const error = new Error('ssh-keygen failed');
+  vi.mocked(SshKnownHosts.prototype.lookup).mockRejectedValueOnce(error);
+  const tunnel = createTunnel();
+
+  await tunnel.connect();
+
+  expect(console.error).toHaveBeenCalledWith(
+    'Unable to look up the SSH host key of server.example in known_hosts:',
+    error,
+  );
+  expect(connectSpy).not.toHaveBeenCalled();
+  expect(tunnel.status()).toBe('unknown');
+
+  await vi.advanceTimersByTimeAsync(30000);
+  expect(connectSpy).toHaveBeenCalledOnce();
+  tunnel.disconnect();
+});
+
+test('does not connect when disconnected while known_hosts is being read', async () => {
+  const connectSpy = vi.spyOn(Client.prototype, 'connect').mockReturnThis();
+  const tunnel = createTunnel();
+
+  const connecting = tunnel.connect();
+  tunnel.disconnect();
+  await connecting;
+
+  expect(connectSpy).not.toHaveBeenCalled();
+});
+
+test('rejects when the SSH configuration is invalid', async () => {
+  await expect(createTunnel(2222, 'not a private key').connect()).rejects.toThrow('Cannot parse privateKey');
+});
+
 test('logs safe configuration when either tunnel socket emits an error', () => {
   const logSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-  const tunnel = new TestPodmanRemoteSshTunnel('localhost', 22, 'foo', dummyKey, '/tmp/remote.sock', '/tmp/local.sock');
+  const tunnel = new TestPodmanRemoteSshTunnel(
+    'localhost',
+    22,
+    'foo',
+    dummyKey,
+    '/tmp/remote.sock',
+    '/tmp/local.sock',
+    knownHosts,
+  );
   tunnel.getSshConfig().password = 'test-password';
   tunnel.getSshConfig().passphrase = 'test-passphrase';
   const localSocket = new EventEmitter();
@@ -211,6 +326,7 @@ test('should use the provided private key over the ssh-agent', () => {
     'my-private-key',
     '/tmp/remote.sock',
     '/tmp/local.sock',
+    knownHosts,
   );
   const config = tunnel.getSshConfig();
   expect(config.privateKey).toBe('my-private-key');
@@ -226,6 +342,7 @@ test('should fall back to the ssh-agent when no private key is provided', () => 
     undefined,
     '/tmp/remote.sock',
     '/tmp/local.sock',
+    knownHosts,
   );
   const config = tunnel.getSshConfig();
   expect(config.privateKey).toBeUndefined();
@@ -241,6 +358,7 @@ test('should not set an agent when no private key and no ssh-agent are available
     undefined,
     '/tmp/remote.sock',
     '/tmp/local.sock',
+    knownHosts,
   );
   const config = tunnel.getSshConfig();
   expect(config.privateKey).toBeUndefined();
