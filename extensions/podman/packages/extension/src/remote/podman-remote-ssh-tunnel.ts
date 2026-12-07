@@ -22,6 +22,8 @@ import type { ProviderConnectionStatus } from '@podman-desktop/api';
 import type { ConnectConfig } from 'ssh2';
 import { Client } from 'ssh2';
 
+import { type KnownHostKeys, lookupKnownHostKeys } from './ssh-known-hosts';
+
 export class PodmanRemoteSshTunnel {
   #sshConfig: ConnectConfig;
 
@@ -169,13 +171,7 @@ export class PodmanRemoteSshTunnel {
           console.error('Server error:', err);
         });
       })
-      .connect(this.#sshConfig);
-
-    this.#client.on('error', err => {
-      console.error('SSH connection error:', err);
-      this.#status = 'unknown';
-      this.handleReconnect();
-    });
+      .on('error', err => this.#onConnectionError(err));
 
     this.#client.on('end', () => {
       this.#status = 'stopped';
@@ -186,6 +182,49 @@ export class PodmanRemoteSshTunnel {
       this.#status = 'stopped';
       this.handleReconnect();
     });
+
+    const client = this.#client;
+    // known_hosts is read on every attempt, so that fixing it is picked up by the next reconnect
+    lookupKnownHostKeys(this.host, this.port)
+      .then(knownHostKeys => {
+        // the tunnel may have been disconnected during the lookup
+        if (this.#client === client && this.#reconnect) {
+          client.connect(this.#connectConfig(knownHostKeys));
+        }
+      })
+      .catch((error: unknown) => this.#onConnectionError(error));
+  }
+
+  #connectConfig(knownHostKeys: KnownHostKeys): ConnectConfig {
+    return {
+      ...this.#sshConfig,
+      hostVerifier: (key: Buffer): boolean => this.#verifyHostKey(knownHostKeys, key),
+      algorithms: { serverHostKey: knownHostKeys.hostKeyAlgorithms },
+    };
+  }
+
+  // Reject keys that differ from the ones recorded in known_hosts, accept unknown hosts like before
+  #verifyHostKey(knownHostKeys: KnownHostKeys, key: Buffer): boolean {
+    switch (knownHostKeys.check(key)) {
+      case 'changed':
+        console.error(
+          `SSH host key for ${knownHostKeys.hostAddress} does not match ~/.ssh/known_hosts, refusing to connect`,
+        );
+        return false;
+      case 'revoked':
+        console.error(
+          `SSH host key for ${knownHostKeys.hostAddress} is revoked in ~/.ssh/known_hosts, refusing to connect`,
+        );
+        return false;
+      default:
+        return true;
+    }
+  }
+
+  #onConnectionError(error: unknown): void {
+    console.error('SSH connection error:', error);
+    this.#status = 'unknown';
+    this.handleReconnect();
   }
 
   handleReconnect(): void {

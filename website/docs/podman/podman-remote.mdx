@@ -17,6 +17,11 @@ Containers can be created, started, stopped, and deleted as if managed locally.
 
 This functionality is enabled by connecting via SSH to the Podman socket on the remote host.
 
+Podman Desktop checks the key of the remote host against `~/.ssh/known_hosts`, like the `podman` CLI does.
+The connection is refused when the key differs from the one recorded for the host, or is marked as `@revoked`.
+A changed key can mean that someone is intercepting the connection: confirm the new key with the administrator of the host before removing the old one with `ssh-keygen -R <host>`.
+Hosts missing from `~/.ssh/known_hosts` are accepted, and the file is never modified.
+
 **ed25519** keys, an **SSH** connection, and an enabled **Podman Socket** are required for remote access.
 
 [RSA keys are not supported](https://github.com/mscdex/ssh2/issues/1375); ed25519 keys are the recommended and only current method to set up a remote connection.
