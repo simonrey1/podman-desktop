@@ -32,6 +32,7 @@ import { WinInstaller } from '/@/installer/win-installer';
 import { HyperVPrep } from '/@/platforms/windows/hyperv-prep';
 import { HyperVPrepOnboarding } from '/@/platforms/windows/hyperv-prep-onboarding';
 import { WSLPodmanVersionNotification } from '/@/platforms/windows/wsl-podman-version-notification';
+import { SshKnownHosts } from '/@/remote/ssh-known-hosts';
 import { ExtensionNotifications } from '/@/utils/notifications';
 import { PodmanMachineLifecycle } from '/@/utils/podman-machine-lifecycle';
 import { RosettaProvisioner } from '/@/utils/rosetta';
@@ -71,6 +72,14 @@ describe('inversifyBinding', () => {
 
     const value = container.get(RosettaProvisioner);
     expect(value).toBeInstanceOf(RosettaProvisioner);
+  });
+
+  test('should bind SshKnownHosts as a singleton', async () => {
+    const container: InversifyContainer = await inversifyBinding.init();
+
+    const first = container.get(SshKnownHosts);
+    expect(first).toBeInstanceOf(SshKnownHosts);
+    expect(container.get(SshKnownHosts)).toBe(first);
   });
 
   test('should bind WslHelper as a singleton', async () => {

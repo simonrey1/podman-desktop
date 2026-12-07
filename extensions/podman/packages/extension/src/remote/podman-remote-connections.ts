@@ -25,6 +25,7 @@ import * as extensionApi from '@podman-desktop/api';
 import { getPodmanCli } from '/@/utils/podman-cli';
 
 import { PodmanRemoteSshTunnel } from './podman-remote-ssh-tunnel';
+import type { SshKnownHosts } from './ssh-known-hosts';
 
 interface ConnectionListFormatJson {
   Name: string;
@@ -56,9 +57,16 @@ export class PodmanRemoteConnections {
 
   #timeout: NodeJS.Timeout | undefined;
 
-  constructor(extensionContext: extensionApi.ExtensionContext, provider: extensionApi.Provider) {
+  #sshKnownHosts: SshKnownHosts;
+
+  constructor(
+    extensionContext: extensionApi.ExtensionContext,
+    provider: extensionApi.Provider,
+    sshKnownHosts: SshKnownHosts,
+  ) {
     this.#extensionContext = extensionContext;
     this.#provider = provider;
+    this.#sshKnownHosts = sshKnownHosts;
   }
 
   // get the list of all connections and filter out the local ones (Machines have a flag IsMachine set to true)
@@ -156,7 +164,7 @@ export class PodmanRemoteConnections {
         }
 
         sshTunnel = this.createTunnel(host, port, username, privateKey, remotePath, localPath);
-        sshTunnel.connect();
+        await sshTunnel.connect();
 
         await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -220,7 +228,7 @@ export class PodmanRemoteConnections {
     remotePath: string,
     localPath: string,
   ): PodmanRemoteSshTunnel {
-    return new PodmanRemoteSshTunnel(host, port, username, privateKey, remotePath, localPath);
+    return new PodmanRemoteSshTunnel(host, port, username, privateKey, remotePath, localPath, this.#sshKnownHosts);
   }
 
   hasConnections(): boolean {

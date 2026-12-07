@@ -75,6 +75,7 @@ import { InversifyBinding } from './inject/inversify-binding';
 import type { UpdateCheck } from './installer/podman-install';
 import { PodmanInstall } from './installer/podman-install';
 import type { PodmanRemoteConnections } from './remote/podman-remote-connections';
+import { SshKnownHosts } from './remote/ssh-known-hosts';
 import { ExtensionNotifications } from './utils/notifications';
 import * as podmanCli from './utils/podman-cli';
 import type { PodmanConfiguration } from './utils/podman-configuration';
@@ -307,6 +308,8 @@ beforeEach(async () => {
         case SocketCompatibility:
           // only bound on macOS
           return extensionApi.env.isMac ? SOCKET_COMPATIBILITY_MOCK : undefined;
+        case SshKnownHosts:
+          return new SshKnownHosts();
         case ExtensionNotifications:
           extensionNotifications ??= new ExtensionNotifications(
             telemetryLogger,
