@@ -622,8 +622,10 @@ function getLinuxSocketPath(): string {
 // on linux, socket is started by the system service on a path like /run/user/1000/podman/podman.sock
 export async function initDefaultLinux(provider: extensionApi.Provider): Promise<void> {
   const socketPath = getLinuxSocketPath();
-  if (!fs.existsSync(socketPath)) {
-    return;
+  // the system service may take longer to create the socket on slow machines
+  while (!fs.existsSync(socketPath)) {
+    if (stopLoop) return;
+    await timeout(1000);
   }
 
   const containerProviderConnection: extensionApi.ContainerProviderConnection = {
