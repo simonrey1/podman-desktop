@@ -4948,6 +4948,20 @@ describe('provider status updates on podman socket liveness change', () => {
       expect.objectContaining({ name: 'Podman', type: 'podman' }),
     );
   });
+
+  test('initDefaultLinux stops waiting for the socket on deactivate', async () => {
+    vi.mocked(extensionApi.env).isLinux = true;
+    setupSocketMonitorWithStatus(false);
+    vi.mocked(fs.existsSync).mockReturnValue(false);
+    extension.initExtensionContext(getContextMock());
+
+    const promise = initDefaultLinux(provider);
+    await extension.deactivate();
+    await vi.advanceTimersByTimeAsync(1000);
+    await promise;
+
+    expect(provider.registerContainerProviderConnection).not.toHaveBeenCalled();
+  });
 });
 
 function getContextMock() {
