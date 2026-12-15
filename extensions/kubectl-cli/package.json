@@ -17,6 +17,10 @@
     "podman-desktop": "^0.0.1"
   },
   "main": "./dist/extension.js",
+  "files": [
+    "dist",
+    "icon.png"
+  ],
   "contributes": {
     "commands": [
       {
@@ -146,7 +150,7 @@
     }
   },
   "scripts": {
-    "build": "vite build && node ./scripts/build.js",
+    "build": "vite build",
     "test": "vitest run --coverage",
     "watch": "vite build -w",
     "format:check": "biome format",
@@ -159,9 +163,8 @@
     "shell-path": "^3.1.0"
   },
   "devDependencies": {
+    "@podman-desktop/vite-plugin-extension-packager": "workspace:*",
     "@types/semver": "^7.8.0",
-    "adm-zip": "^0.6.1",
-    "mkdirp": "^3.0.1",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }

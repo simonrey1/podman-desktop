@@ -434,15 +434,12 @@ importers:
       '@podman-desktop/api':
         specifier: workspace:*
         version: link:../../packages/extension-api
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       '@types/mustache':
         specifier: ^4.2.6
         version: 4.2.6
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -500,12 +497,9 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -522,12 +516,9 @@ importers:
         specifier: ^5.4.1
         version: 5.5.1
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -550,15 +541,12 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
     devDependencies:
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
