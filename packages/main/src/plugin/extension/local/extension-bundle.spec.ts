@@ -236,37 +236,31 @@ describe('loading extension folders', () => {
 
       expect(folders).length(0);
     });
-    test.each([
-      ['plain extension', join('path', 'extension1', 'builtin', 'extension1')],
-      ['plain extension (legacy .cdix)', join('path', 'extension1', 'builtin', 'extension1.cdix')],
-      ['api extension', join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1')],
-      [
-        'api extension (legacy .cdix)',
-        join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1.cdix'),
-      ],
-    ])('recognizes a %s', async (_, expected) => {
+    test('recognizes a plain extension', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
+      const expected = join('path', 'extension1', 'builtin', 'extension1');
       vi.mocked(existsSync).mockImplementation(p => p === 'path' || p === expected);
 
       const folders = await extensionBundle.readProductionFolders('path');
 
       expect(folders).toEqual([expected]);
     });
-    test('prefers builtin/<name> over the legacy builtin/<name>.cdix', async () => {
-      readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync).mockReturnValue(true);
-
-      const folders = await extensionBundle.readProductionFolders('path');
-
-      expect(folders).toEqual([join('path', 'extension1', 'builtin', 'extension1')]);
-    });
-    test('falls back to the legacy api extension path when nothing exists', async () => {
+    test('recognizes an api extension when builtin/<name> is not present', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
       vi.mocked(existsSync).mockImplementation(p => p === 'path');
 
       const folders = await extensionBundle.readProductionFolders('path');
 
-      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1.cdix')]);
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1')]);
+    });
+    test('ignores legacy builtin/<name>.cdix folders', async () => {
+      readdirMock.mockResolvedValue([dirEntry]);
+      const legacy = join('path', 'extension1', 'builtin', 'extension1.cdix');
+      vi.mocked(existsSync).mockImplementation(p => p === 'path' || p === legacy);
+
+      const folders = await extensionBundle.readProductionFolders('path');
+
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1')]);
     });
   });
 });

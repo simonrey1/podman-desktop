@@ -17,12 +17,7 @@
  ***********************************************************************/
 import { configDefaults, defineConfig } from 'vitest/config';
 
-const PODMAN_DESKTOP_EXCLUDED = [
-  '**/builtin/**',
-  '**/dist/**',
-  '**/.{cache,git,idea,output,temp,cdix}/**',
-  '**/*.cdix/**',
-];
+const PODMAN_DESKTOP_EXCLUDED = ['**/builtin/**', '**/dist/**', '**/.{cache,git,idea,output,temp}/**'];
 
 /**
  * vitest projects configuration for unit tests
