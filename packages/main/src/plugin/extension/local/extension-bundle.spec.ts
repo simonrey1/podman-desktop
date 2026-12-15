@@ -236,27 +236,37 @@ describe('loading extension folders', () => {
 
       expect(folders).length(0);
     });
-    test('recognizes a plain extension when only ext/package.json is present', async () => {
+    test.each([
+      ['plain extension', join('path', 'extension1', 'builtin', 'extension1')],
+      ['plain extension (legacy .cdix)', join('path', 'extension1', 'builtin', 'extension1.cdix')],
+      ['api extension', join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1')],
+      [
+        'api extension (legacy .cdix)',
+        join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1.cdix'),
+      ],
+    ])('recognizes a %s', async (_, expected) => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true);
+      vi.mocked(existsSync).mockImplementation(p => p === 'path' || p === expected);
+
       const folders = await extensionBundle.readProductionFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'builtin', 'extension1.cdix'));
+      expect(folders).toEqual([expected]);
     });
-    test('recognizes an api extension when ext/package.json is not present', async () => {
+    test('prefers builtin/<name> over the legacy builtin/<name>.cdix', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false);
+      vi.mocked(existsSync).mockReturnValue(true);
+
       const folders = await extensionBundle.readProductionFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension', 'builtin', `extension1.cdix`));
+      expect(folders).toEqual([join('path', 'extension1', 'builtin', 'extension1')]);
+    });
+    test('falls back to the legacy api extension path when nothing exists', async () => {
+      readdirMock.mockResolvedValue([dirEntry]);
+      vi.mocked(existsSync).mockImplementation(p => p === 'path');
+
+      const folders = await extensionBundle.readProductionFolders('path');
+
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1.cdix')]);
     });
   });
 });

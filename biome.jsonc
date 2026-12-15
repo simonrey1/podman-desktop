@@ -8,7 +8,7 @@
     "maxSize": 1600000,
     "includes": [
       "**",
-      "!**/builtin/**/*.cdix/**",
+      "!**/builtin/**",
       "!**/coverage/**",
       "!**/dist/**",
       "!**/output/**",

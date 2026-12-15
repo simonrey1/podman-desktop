@@ -3,6 +3,7 @@ node_modules
 dist
 .eslintcache
 *.cdix
+extensions/**/builtin/
 .parcel-cache
 .idea
 .vale/styles/RedHat

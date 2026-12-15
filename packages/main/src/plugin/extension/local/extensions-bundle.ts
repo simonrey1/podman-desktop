@@ -94,10 +94,15 @@ export class ExtensionsBundle {
       .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
       .map(directory => {
         const rootExtPath = join(folderPath, directory.name);
-        const plainExtPath = join(rootExtPath, 'builtin', `${directory.name}.cdix`);
-        return existsSync(plainExtPath)
-          ? plainExtPath
-          : join(rootExtPath, 'packages', 'extension', 'builtin', `${directory.name}.cdix`);
+        // TODO(#15146): drop the legacy `<name>.cdix` folders once every extension uses vite-plugin-extension-packager
+        const candidates = [rootExtPath, join(rootExtPath, 'packages', 'extension')].flatMap(extPath => [
+          join(extPath, 'builtin', directory.name),
+          join(extPath, 'builtin', `${directory.name}.cdix`),
+        ]);
+        return (
+          candidates.find(candidate => existsSync(candidate)) ??
+          join(rootExtPath, 'packages', 'extension', 'builtin', `${directory.name}.cdix`)
+        );
       });
   }
 }
