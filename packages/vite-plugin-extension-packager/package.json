@@ -1,0 +1,22 @@
+{
+  "name": "@podman-desktop/vite-plugin-extension-packager",
+  "version": "1.32.0-next",
+  "description": "Vite plugin making the build output of a built-in Podman Desktop extension a self-contained, loadable extension folder",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
