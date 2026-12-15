@@ -49,6 +49,12 @@ class ExtensionBundleTest extends ExtensionsBundle {
 
 let extensionBundle: ExtensionBundleTest;
 
+/** make existsSync return true only for the given paths */
+function existing(...paths: string[]): void {
+  const set = new Set(paths);
+  vi.mocked(existsSync).mockImplementation(path => set.has(String(path)));
+}
+
 beforeEach(() => {
   vi.resetAllMocks();
   Object.defineProperty(process, 'resourcesPath', {
@@ -149,10 +155,8 @@ describe('loading extension folders', () => {
     });
     test('ignores folders without package.json', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false);
+      existing('path');
+
       const folders = await extensionBundle.readDevelopmentFolders('path');
 
       expect(folders).length(0);
@@ -160,64 +164,74 @@ describe('loading extension folders', () => {
 
     test('recognizes a plain extension when only ext/package.json is present', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false)
-        .mockReturnValueOnce(true);
+      existing('path', join('path', 'extension1', 'package.json'));
+
       const folders = await extensionBundle.readDevelopmentFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1'));
+      expect(folders).toEqual([join('path', 'extension1')]);
     });
 
     test('recognizes as an api extension when only ext/packages/extension/package.json is present', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true);
+      existing('path', join('path', 'extension1', 'packages', 'extension', 'package.json'));
+
       const folders = await extensionBundle.readDevelopmentFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension')]);
     });
 
     test('recognizes as an api extension when ext/package.json and ext/packages/extension/package.json are present', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false);
+      existing(
+        'path',
+        join('path', 'extension1', 'package.json'),
+        join('path', 'extension1', 'packages', 'extension', 'package.json'),
+      );
+
       const folders = await extensionBundle.readDevelopmentFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension')]);
+    });
+
+    test('prefers the dist folder when it contains a package.json', async () => {
+      readdirMock.mockResolvedValue([dirEntry, dirEntry2]);
+      existing(
+        'path',
+        join('path', 'extension1', 'package.json'),
+        join('path', 'extension1', 'dist', 'package.json'),
+        join('path', 'extension2', 'packages', 'extension', 'package.json'),
+        join('path', 'extension2', 'packages', 'extension', 'dist', 'package.json'),
+      );
+
+      const folders = await extensionBundle.readDevelopmentFolders('path');
+
+      expect(folders).toEqual([
+        join('path', 'extension1', 'dist'),
+        join('path', 'extension2', 'packages', 'extension', 'dist'),
+      ]);
     });
 
     test('works correctly for multiple different extensions, files and empty folders', async () => {
       readdirMock.mockResolvedValue([fileEntry, dirEntry, dirEntry2, dirEntry3, dirEntry4]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
+      existing(
+        'path',
         // an api extension
-        .mockReturnValueOnce(true)
-        // an plain extension
-        .mockReturnValueOnce(false) // plain extension
+        join('path', 'extension1', 'packages', 'extension', 'package.json'),
+        // a plain extension
+        join('path', 'extension2', 'package.json'),
         // priority to an api extension
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true) // priority to api extension
-        // ignore no package.json folders
-        .mockReturnValueOnce(false)
-        .mockReturnValueOnce(false);
+        join('path', 'extension3', 'package.json'),
+        join('path', 'extension3', 'packages', 'extension', 'package.json'),
+        // extension4: no package.json, ignored
+      );
+
       const folders = await extensionBundle.readDevelopmentFolders('path');
 
-      expect(folders).length(3);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
-      expect(folders[1]).toBe(join('path', 'extension2'));
-      expect(folders[2]).toBe(join('path', 'extension3', 'packages', 'extension'));
+      expect(folders).toEqual([
+        join('path', 'extension1', 'packages', 'extension'),
+        join('path', 'extension2'),
+        join('path', 'extension3', 'packages', 'extension'),
+      ]);
     });
   });
 
@@ -236,27 +250,32 @@ describe('loading extension folders', () => {
 
       expect(folders).length(0);
     });
-    test('recognizes a plain extension when only ext/package.json is present', async () => {
+    test.each([
+      ['plain extension', join('path', 'extension1', 'dist')],
+      ['api extension', join('path', 'extension1', 'packages', 'extension', 'dist')],
+    ])('recognizes a packaged %s', async (_, expected) => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true);
+      existing('path', join(expected, 'package.json'), join('path', 'extension1', 'builtin', 'extension1.cdix'));
+
       const folders = await extensionBundle.readProductionFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'builtin', 'extension1.cdix'));
+      expect(folders).toEqual([expected]);
     });
-    test('recognizes an api extension when ext/package.json is not present', async () => {
+    test('recognizes a legacy plain extension', async () => {
       readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false);
+      existing('path', join('path', 'extension1', 'builtin', 'extension1.cdix'));
+
       const folders = await extensionBundle.readProductionFolders('path');
 
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension', 'builtin', `extension1.cdix`));
+      expect(folders).toEqual([join('path', 'extension1', 'builtin', 'extension1.cdix')]);
+    });
+    test('recognizes a legacy api extension when nothing else is present', async () => {
+      readdirMock.mockResolvedValue([dirEntry]);
+      existing('path');
+
+      const folders = await extensionBundle.readProductionFolders('path');
+
+      expect(folders).toEqual([join('path', 'extension1', 'packages', 'extension', 'builtin', 'extension1.cdix')]);
     });
   });
 });
