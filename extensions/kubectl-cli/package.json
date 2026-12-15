@@ -17,6 +17,10 @@
     "podman-desktop": "^0.0.1"
   },
   "main": "./dist/extension.js",
+  "files": [
+    "dist",
+    "icon.png"
+  ],
   "contributes": {
     "commands": [
       {

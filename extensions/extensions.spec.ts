@@ -41,3 +41,30 @@ test('expect extension name match extension folder', async () => {
     expect(packageJsonObj.name).toBe(extensionFolder.name);
   }
 });
+
+test('expect each extension to declare the files shipped in the application', async () => {
+  const extensionsDir = __dirname;
+  const folders = (await promises.readdir(extensionsDir, { withFileTypes: true })).filter(dirent =>
+    dirent.isDirectory(),
+  );
+
+  // same resolution as the extension loader: packages/extension first, then the folder itself
+  const extensionFolders = folders
+    .map(folder =>
+      [resolve(extensionsDir, folder.name, 'packages', 'extension'), resolve(extensionsDir, folder.name)].find(path =>
+        existsSync(resolve(path, 'package.json')),
+      ),
+    )
+    .filter((path): path is string => !!path);
+  expect(extensionFolders.length).toBeGreaterThan(0);
+
+  for (const extensionFolder of extensionFolders) {
+    const packageJsonObj = JSON.parse(await promises.readFile(resolve(extensionFolder, 'package.json'), 'utf8'));
+    expect(packageJsonObj.files, `"files" of ${extensionFolder}/package.json`).toContain('dist');
+    for (const file of packageJsonObj.files) {
+      // dist is produced by the build
+      if (file === 'dist') continue;
+      expect(existsSync(resolve(extensionFolder, file)), `${file} of ${extensionFolder}`).toBeTruthy();
+    }
+  }
+});

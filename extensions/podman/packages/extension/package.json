@@ -18,6 +18,12 @@
     "podman-desktop": "^0.0.1"
   },
   "main": "./dist/extension.cjs",
+  "files": [
+    "dist",
+    "icon.png",
+    "logo.png",
+    "podman.woff2"
+  ],
   "product": {
     "dockerCompatibilityGuide": "https://podman-desktop.io/docs/migrating-from-docker/managing-docker-compatibility"
   },
