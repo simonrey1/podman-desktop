@@ -38,20 +38,13 @@ export class ExtensionsBundle {
 
   @postConstruct()
   async init(): Promise<void> {
-    let folders: string[];
-    // scan all extensions that we can find from the extensions folder
+    // built-in extensions are loaded from the same folders in development and production
+    const roots = [join(__dirname, '../../../extensions')];
     if (import.meta.env.PROD) {
-      // in production mode, use the extensions & extensions-extra locally
-      const promises = await Promise.all([
-        this.readProductionFolders(join(__dirname, '../../../extensions')),
-        this.readDevelopmentFolders(join(process.resourcesPath, 'extensions-extra')),
-      ]);
-
-      folders = promises.flat();
-    } else {
-      // in development mode, use the extensions locally
-      folders = await this.readDevelopmentFolders(join(__dirname, '../../../extensions'));
+      // in production mode, also load the remote extensions downloaded at packaging time
+      roots.push(join(process.resourcesPath, 'extensions-extra'));
     }
+    const folders = (await Promise.all(roots.map(root => this.readExtensionFolders(root)))).flat();
 
     this.#extensions = await Promise.all(
       folders.map(folder =>
@@ -65,7 +58,13 @@ export class ExtensionsBundle {
     );
   }
 
-  protected async readDevelopmentFolders(folderPath: string): Promise<string[]> {
+  /**
+   * Find the extensions in the sub folders of folderPath. For each sub folder, the first folder containing a
+   * package.json is used, in this order:
+   * - packages/extension/dist and dist: self-contained build output emitted by vite-plugin-extension-packager
+   * - packages/extension and the sub folder itself: extensions without packaging (e.g. extensions-extra)
+   */
+  protected async readExtensionFolders(folderPath: string): Promise<string[]> {
     // only readdir on existing folder
     if (!existsSync(folderPath)) return [];
 
@@ -73,43 +72,16 @@ export class ExtensionsBundle {
     // filter only directories ignoring node_modules directory
     return entries
       .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
-      .reduce((directories: string[], directory) => {
-        const apiExtFolder = join(folderPath, directory.name, 'packages', 'extension');
+      .flatMap(directory => {
         const plainExtFolder = join(folderPath, directory.name);
-        if (existsSync(join(apiExtFolder, 'package.json'))) {
-          directories.push(this.getBuildOutputFolder(apiExtFolder) ?? apiExtFolder);
-        } else if (existsSync(join(plainExtFolder, 'package.json'))) {
-          directories.push(this.getBuildOutputFolder(plainExtFolder) ?? plainExtFolder);
-        }
-        return directories;
-      }, []);
-  }
-
-  protected async readProductionFolders(folderPath: string): Promise<string[]> {
-    // only readdir on existing folder
-    if (!existsSync(folderPath)) return [];
-
-    const entries = await readdir(folderPath, { withFileTypes: true });
-    return entries
-      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
-      .map(directory => {
-        const rootExtPath = join(folderPath, directory.name);
-        const apiExtPath = join(rootExtPath, 'packages', 'extension');
-        const buildOutputFolder = this.getBuildOutputFolder(rootExtPath) ?? this.getBuildOutputFolder(apiExtPath);
-        if (buildOutputFolder) return buildOutputFolder;
-
-        // TODO: remove the legacy `builtin/<name>.cdix` folders once every extension uses vite-plugin-extension-packager
-        const plainExtPath = join(rootExtPath, 'builtin', `${directory.name}.cdix`);
-        return existsSync(plainExtPath) ? plainExtPath : join(apiExtPath, 'builtin', `${directory.name}.cdix`);
+        const apiExtFolder = join(plainExtFolder, 'packages', 'extension');
+        const extensionFolder = [
+          join(apiExtFolder, 'dist'),
+          apiExtFolder,
+          join(plainExtFolder, 'dist'),
+          plainExtFolder,
+        ].find(folder => existsSync(join(folder, 'package.json')));
+        return extensionFolder ? [extensionFolder] : [];
       });
-  }
-
-  /**
-   * @returns the `dist` folder of the extension when it is a self-contained extension folder (it has a package.json,
-   * emitted by vite-plugin-extension-packager), undefined otherwise
-   */
-  protected getBuildOutputFolder(extensionFolder: string): string | undefined {
-    const buildOutputFolder = join(extensionFolder, 'dist');
-    return existsSync(join(buildOutputFolder, 'package.json')) ? buildOutputFolder : undefined;
   }
 }

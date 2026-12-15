@@ -169,8 +169,6 @@ const config = {
     // built-in extensions packaged by vite-plugin-extension-packager
     'extensions/*/dist/**',
     'extensions/*/packages/extension/dist/**',
-    // TODO: remove once every built-in extension uses vite-plugin-extension-packager
-    'extensions/**/builtin/*.cdix/**',
     'packages/main/src/assets/**',
   ],
   portable: {
