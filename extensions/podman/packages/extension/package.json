@@ -18,6 +18,12 @@
     "podman-desktop": "^0.0.1"
   },
   "main": "./dist/extension.cjs",
+  "files": [
+    "dist",
+    "icon.png",
+    "logo.png",
+    "podman.woff2"
+  ],
   "product": {
     "dockerCompatibilityGuide": "https://podman-desktop.io/docs/migrating-from-docker/managing-docker-compatibility"
   },
@@ -540,7 +546,7 @@
     }
   },
   "scripts": {
-    "build": "vite build && tsx ./scripts/download.ts && node ./scripts/build.cjs",
+    "build": "vite build && tsx ./scripts/download.ts",
     "test": "vitest run --coverage --passWithNoTests",
     "test:watch": "vitest watch --coverage --passWithNoTests",
     "watch": "vite build -w"
@@ -559,12 +565,11 @@
     "winreg": "^1.2.5"
   },
   "devDependencies": {
+    "@podman-desktop/vite-plugin-extension-packager": "workspace:*",
     "@types/mustache": "^4.2.6",
     "@types/ssh2": "^1.15.6",
     "@types/sshpk": "^1.17.5",
-    "adm-zip": "^0.6.1",
     "hasha": "^7.0.0",
-    "mkdirp": "^3.0.1",
     "msw": "^3.0.9",
     "octokit": "^5.0.7",
     "sshpk": "^1.18.0",
