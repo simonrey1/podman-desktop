@@ -102,6 +102,38 @@ async function packageRemoteExtensions(context) {
 }
 
 /**
+ * Compute the files of the built-in extensions to include in the application.
+ *
+ * Built-in extensions are loaded from their own folder (`extensions/<name>` or `extensions/<name>/packages/extension`),
+ * like in development mode. Only `package.json`, `README.md`, `LICENSE` and the entries listed in the `files` field of
+ * the extension package.json are shipped (same semantics as `npm pack`).
+ *
+ * @returns {string[]} glob patterns relative to the project root
+ */
+function getBuiltinExtensionFiles() {
+  const extensionsFolder = path.join(__dirname, 'extensions');
+  return fs
+    .readdirSync(extensionsFolder, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
+    .flatMap(entry => {
+      const extensionFolder = [
+        path.posix.join('extensions', entry.name, 'packages', 'extension'),
+        path.posix.join('extensions', entry.name),
+      ].find(folder => fs.existsSync(path.join(__dirname, folder, 'package.json')));
+      if (!extensionFolder) return [];
+
+      const { files } = JSON.parse(fs.readFileSync(path.join(__dirname, extensionFolder, 'package.json'), 'utf-8'));
+      if (!Array.isArray(files) || files.length === 0) {
+        throw new Error(`${extensionFolder}/package.json must declare the shipped files in its "files" field`);
+      }
+      return ['package.json', 'README.md', 'LICENSE', ...files].flatMap(file => [
+        path.posix.join(extensionFolder, file),
+        path.posix.join(extensionFolder, file, '**'),
+      ]);
+    });
+}
+
+/**
  * @type {import('electron-builder').Configuration}
  * @see https://www.electron.build/configuration/configuration
  */
@@ -164,7 +196,7 @@ const config = {
   afterPack: async context => {
     await addElectronFuses(context);
   },
-  files: ['packages/**/dist/**', 'extensions/**/builtin/*.cdix/**', 'packages/main/src/assets/**'],
+  files: ['packages/**/dist/**', ...getBuiltinExtensionFiles(), 'packages/main/src/assets/**'],
   portable: {
     artifactName: `${product.artifactName}${artifactNameSuffix}-\${version}-\${arch}.\${ext}`,
   },

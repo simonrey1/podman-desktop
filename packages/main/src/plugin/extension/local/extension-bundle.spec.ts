@@ -38,12 +38,8 @@ const EXTENSION_ANALYZER = {
 } as unknown as ExtensionAnalyzer;
 
 class ExtensionBundleTest extends ExtensionsBundle {
-  public override async readDevelopmentFolders(folderPath: string): Promise<string[]> {
-    return super.readDevelopmentFolders(folderPath);
-  }
-
-  public override async readProductionFolders(folderPath: string): Promise<string[]> {
-    return super.readProductionFolders(folderPath);
+  public override async readExtensionFolders(folderPath: string): Promise<string[]> {
+    return super.readExtensionFolders(folderPath);
   }
 }
 
@@ -51,6 +47,7 @@ let extensionBundle: ExtensionBundleTest;
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.unstubAllEnvs();
   Object.defineProperty(process, 'resourcesPath', {
     value: '/resources',
   });
@@ -58,32 +55,36 @@ beforeEach(() => {
   extensionBundle = new ExtensionBundleTest(EXTENSION_ANALYZER);
 });
 
-test('should load extensions & extensions-extra', async () => {
+test('should load extensions & extensions-extra in production', async () => {
   vi.stubEnv('PROD', true);
 
-  const readProductionFoldersMock = vi.spyOn(extensionBundle, 'readProductionFolders');
-  readProductionFoldersMock.mockResolvedValue([]);
-  const readDevelopmentFoldersMock = vi.spyOn(extensionBundle, 'readDevelopmentFolders');
-  readDevelopmentFoldersMock.mockResolvedValue([]);
+  const readExtensionFoldersMock = vi.spyOn(extensionBundle, 'readExtensionFolders');
+  readExtensionFoldersMock.mockResolvedValue([]);
 
   await extensionBundle.init();
 
-  expect(readProductionFoldersMock).toHaveBeenCalledOnce();
-  const prodFolder = readProductionFoldersMock.mock.calls[0]?.[0];
-  expect(prodFolder?.endsWith('extensions')).toBeTruthy();
+  expect(readExtensionFoldersMock).toHaveBeenCalledTimes(2);
+  expect(readExtensionFoldersMock.mock.calls[0]?.[0]?.endsWith('extensions')).toBeTruthy();
+  expect(readExtensionFoldersMock.mock.calls[1]?.[0]).toEqual(path.join(process.resourcesPath, 'extensions-extra'));
+});
 
-  expect(readDevelopmentFoldersMock).toHaveBeenCalledOnce();
-  const devFolder = readDevelopmentFoldersMock.mock.calls[0]?.[0];
-  expect(devFolder).toEqual(path.join(process.resourcesPath, 'extensions-extra'));
+test('should only load extensions in development', async () => {
+  vi.stubEnv('PROD', false);
+
+  const readExtensionFoldersMock = vi.spyOn(extensionBundle, 'readExtensionFolders');
+  readExtensionFoldersMock.mockResolvedValue([]);
+
+  await extensionBundle.init();
+
+  expect(readExtensionFoldersMock).toHaveBeenCalledOnce();
+  expect(readExtensionFoldersMock.mock.calls[0]?.[0]?.endsWith('extensions')).toBeTruthy();
 });
 
 test('should call ExtensionAnalyzer#analyzeExtension with bundled true', async () => {
   vi.stubEnv('PROD', true);
 
-  const readProductionFoldersMock = vi.spyOn(extensionBundle, 'readProductionFolders');
-  readProductionFoldersMock.mockResolvedValue(['foo-bar']);
-  const readDevelopmentFoldersMock = vi.spyOn(extensionBundle, 'readDevelopmentFolders');
-  readDevelopmentFoldersMock.mockResolvedValue([]);
+  const readExtensionFoldersMock = vi.spyOn(extensionBundle, 'readExtensionFolders');
+  readExtensionFoldersMock.mockResolvedValueOnce(['foo-bar']).mockResolvedValueOnce([]);
 
   await extensionBundle.init();
 
@@ -120,7 +121,7 @@ describe('loading extension folders', () => {
     name: 'extension4',
   } as unknown as Dirent<string>;
 
-  describe('in dev mode', () => {
+  describe('readExtensionFolders', () => {
     beforeEach(() => {
       vi.restoreAllMocks();
       vi.resetAllMocks();
@@ -129,13 +130,13 @@ describe('loading extension folders', () => {
     test('ignores files', async () => {
       readdirMock.mockResolvedValue([fileEntry]);
 
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(0);
     });
     test('if folder does not exists do not readdir', async () => {
       vi.mocked(existsSync).mockReturnValue(false);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(0);
       expect(readdirMock).not.toHaveBeenCalled();
@@ -143,7 +144,7 @@ describe('loading extension folders', () => {
     test('ignores node_modules folders', async () => {
       readdirMock.mockResolvedValue([nodeModulesEntry]);
 
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(0);
     });
@@ -153,7 +154,7 @@ describe('loading extension folders', () => {
         // existSync on the folder path => true
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(false);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(0);
     });
@@ -165,7 +166,7 @@ describe('loading extension folders', () => {
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(false)
         .mockReturnValueOnce(true);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(1);
       expect(folders[0]).toBe(join('path', 'extension1'));
@@ -178,7 +179,7 @@ describe('loading extension folders', () => {
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(true);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(1);
       expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
@@ -191,7 +192,7 @@ describe('loading extension folders', () => {
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(true)
         .mockReturnValueOnce(false);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(1);
       expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
@@ -212,51 +213,12 @@ describe('loading extension folders', () => {
         // ignore no package.json folders
         .mockReturnValueOnce(false)
         .mockReturnValueOnce(false);
-      const folders = await extensionBundle.readDevelopmentFolders('path');
+      const folders = await extensionBundle.readExtensionFolders('path');
 
       expect(folders).length(3);
       expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension'));
       expect(folders[1]).toBe(join('path', 'extension2'));
       expect(folders[2]).toBe(join('path', 'extension3', 'packages', 'extension'));
-    });
-  });
-
-  describe('in prod mode', () => {
-    test('ignores files', async () => {
-      readdirMock.mockResolvedValue([fileEntry]);
-
-      const folders = await extensionBundle.readProductionFolders('path');
-
-      expect(folders).length(0);
-    });
-    test('ignores node_modules folders', async () => {
-      readdirMock.mockResolvedValue([nodeModulesEntry]);
-
-      const folders = await extensionBundle.readProductionFolders('path');
-
-      expect(folders).length(0);
-    });
-    test('recognizes a plain extension when only ext/package.json is present', async () => {
-      readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(true);
-      const folders = await extensionBundle.readProductionFolders('path');
-
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'builtin', 'extension1.cdix'));
-    });
-    test('recognizes an api extension when ext/package.json is not present', async () => {
-      readdirMock.mockResolvedValue([dirEntry]);
-      vi.mocked(existsSync)
-        // existSync on the folder path => true
-        .mockReturnValueOnce(true)
-        .mockReturnValueOnce(false);
-      const folders = await extensionBundle.readProductionFolders('path');
-
-      expect(folders).length(1);
-      expect(folders[0]).toBe(join('path', 'extension1', 'packages', 'extension', 'builtin', `extension1.cdix`));
     });
   });
 });

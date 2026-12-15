@@ -437,12 +437,6 @@ importers:
       '@types/mustache':
         specifier: ^4.2.6
         version: 4.2.6
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -469,12 +463,6 @@ importers:
       '@podman-desktop/docker-extension-api':
         specifier: workspace:*
         version: link:../api
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -500,12 +488,6 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -522,12 +504,6 @@ importers:
         specifier: ^5.4.1
         version: 5.6.0
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -553,12 +529,6 @@ importers:
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -575,12 +545,6 @@ importers:
         specifier: workspace:*
         version: link:../docker/packages/api
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -639,15 +603,9 @@ importers:
       '@types/sshpk':
         specifier: ^1.17.5
         version: 1.17.5
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
       hasha:
         specifier: ^7.0.0
         version: 7.0.0
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       msw:
         specifier: ^3.0.10
         version: 3.0.10(@types/node@26.2.0)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
@@ -673,12 +631,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/extension-api
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -9464,11 +9416,6 @@ packages:
 
   mkdirp@1.0.4:
     resolution: {integrity: sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==}
-    engines: {node: '>=10'}
-    hasBin: true
-
-  mkdirp@3.0.1:
-    resolution: {integrity: sha512-+NsyUUAZDmo6YVHzL/stxSu3t9YS1iljliy3BSDrXJ/dkn1KYdmtZODGGjLcc9XLgVVpH4KshHB8XmZgMhaBXg==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -22112,8 +22059,6 @@ snapshots:
       minimist: 1.2.8
 
   mkdirp@1.0.4: {}
-
-  mkdirp@3.0.1: {}
 
   mlly@1.8.2:
     dependencies:

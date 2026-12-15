@@ -121,7 +121,7 @@
   },
   "scripts": {
     "install:contour": "node ./scripts/download.ts",
-    "build": "vite build && node ./scripts/build.js",
+    "build": "vite build",
     "test": "vitest run --coverage",
     "test:watch": "vitest watch --coverage",
     "watch": "vite build -w"
@@ -134,8 +134,6 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "adm-zip": "^0.6.1",
-    "mkdirp": "^3.0.1",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }

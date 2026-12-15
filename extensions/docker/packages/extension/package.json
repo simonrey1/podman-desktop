@@ -23,7 +23,7 @@
     "logo.png"
   ],
   "scripts": {
-    "build": "vite build && node ./scripts/build.js",
+    "build": "vite build",
     "test": "vitest run --coverage --passWithNoTests",
     "test:watch": "vitest watch --coverage --passWithNoTests",
     "watch": "vite build --watch"
@@ -34,8 +34,6 @@
   "devDependencies": {
     "@podman-desktop/api": "workspace:*",
     "@podman-desktop/docker-extension-api": "workspace:*",
-    "adm-zip": "^0.6.1",
-    "mkdirp": "^3.0.1",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },

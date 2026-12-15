@@ -38,20 +38,13 @@ export class ExtensionsBundle {
 
   @postConstruct()
   async init(): Promise<void> {
-    let folders: string[];
-    // scan all extensions that we can find from the extensions folder
+    // built-in extensions are loaded from the same folders in development and production
+    const roots = [join(__dirname, '../../../extensions')];
     if (import.meta.env.PROD) {
-      // in production mode, use the extensions & extensions-extra locally
-      const promises = await Promise.all([
-        this.readProductionFolders(join(__dirname, '../../../extensions')),
-        this.readDevelopmentFolders(join(process.resourcesPath, 'extensions-extra')),
-      ]);
-
-      folders = promises.flat();
-    } else {
-      // in development mode, use the extensions locally
-      folders = await this.readDevelopmentFolders(join(__dirname, '../../../extensions'));
+      // in production mode, also load the remote extensions downloaded at packaging time
+      roots.push(join(process.resourcesPath, 'extensions-extra'));
     }
+    const folders = (await Promise.all(roots.map(root => this.readExtensionFolders(root)))).flat();
 
     this.#extensions = await Promise.all(
       folders.map(folder =>
@@ -65,7 +58,7 @@ export class ExtensionsBundle {
     );
   }
 
-  protected async readDevelopmentFolders(folderPath: string): Promise<string[]> {
+  protected async readExtensionFolders(folderPath: string): Promise<string[]> {
     // only readdir on existing folder
     if (!existsSync(folderPath)) return [];
 
@@ -83,21 +76,5 @@ export class ExtensionsBundle {
         }
         return directories;
       }, []);
-  }
-
-  protected async readProductionFolders(folderPath: string): Promise<string[]> {
-    // only readdir on existing folder
-    if (!existsSync(folderPath)) return [];
-
-    const entries = await readdir(folderPath, { withFileTypes: true });
-    return entries
-      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
-      .map(directory => {
-        const rootExtPath = join(folderPath, directory.name);
-        const plainExtPath = join(rootExtPath, 'builtin', `${directory.name}.cdix`);
-        return existsSync(plainExtPath)
-          ? plainExtPath
-          : join(rootExtPath, 'packages', 'extension', 'builtin', `${directory.name}.cdix`);
-      });
   }
 }

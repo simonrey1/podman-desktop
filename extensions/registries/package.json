@@ -23,7 +23,7 @@
   ],
   "source": "./src/extension.ts",
   "scripts": {
-    "build": "vite build && node ./scripts/build.js",
+    "build": "vite build",
     "test": "vitest run --coverage",
     "test:watch": "vitest watch --coverage",
     "watch": "vite build --watch"
@@ -32,8 +32,6 @@
     "@podman-desktop/api": "workspace:*"
   },
   "devDependencies": {
-    "adm-zip": "^0.6.1",
-    "mkdirp": "^3.0.1",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
