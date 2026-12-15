@@ -466,12 +466,9 @@ importers:
       '@podman-desktop/docker-extension-api':
         specifier: workspace:*
         version: link:../api
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../../../packages/vite-plugin-extension-packager
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -563,12 +560,9 @@ importers:
         specifier: workspace:*
         version: link:../docker/packages/api
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -661,12 +655,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/extension-api
     devDependencies:
-      adm-zip:
-        specifier: ^0.6.1
-        version: 0.6.1
-      mkdirp:
-        specifier: ^3.0.1
-        version: 3.0.1
+      '@podman-desktop/vite-plugin-extension-packager':
+        specifier: workspace:*
+        version: link:../../packages/vite-plugin-extension-packager
       vite:
         specifier: ^8.4.2
         version: 8.4.2(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
