@@ -164,7 +164,15 @@ const config = {
   afterPack: async context => {
     await addElectronFuses(context);
   },
-  files: ['packages/**/dist/**', 'extensions/**/builtin/*.cdix/**', 'packages/main/src/assets/**'],
+  files: [
+    'packages/**/dist/**',
+    // built-in extensions packaged by vite-plugin-extension-packager
+    'extensions/*/dist/**',
+    'extensions/*/packages/extension/dist/**',
+    // TODO: remove once every built-in extension uses vite-plugin-extension-packager
+    'extensions/**/builtin/*.cdix/**',
+    'packages/main/src/assets/**',
+  ],
   portable: {
     artifactName: `${product.artifactName}${artifactNameSuffix}-\${version}-\${arch}.\${ext}`,
   },

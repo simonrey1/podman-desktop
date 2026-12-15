@@ -77,9 +77,9 @@ export class ExtensionsBundle {
         const apiExtFolder = join(folderPath, directory.name, 'packages', 'extension');
         const plainExtFolder = join(folderPath, directory.name);
         if (existsSync(join(apiExtFolder, 'package.json'))) {
-          directories.push(apiExtFolder);
+          directories.push(this.getBuildOutputFolder(apiExtFolder) ?? apiExtFolder);
         } else if (existsSync(join(plainExtFolder, 'package.json'))) {
-          directories.push(plainExtFolder);
+          directories.push(this.getBuildOutputFolder(plainExtFolder) ?? plainExtFolder);
         }
         return directories;
       }, []);
@@ -94,10 +94,22 @@ export class ExtensionsBundle {
       .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
       .map(directory => {
         const rootExtPath = join(folderPath, directory.name);
+        const apiExtPath = join(rootExtPath, 'packages', 'extension');
+        const buildOutputFolder = this.getBuildOutputFolder(rootExtPath) ?? this.getBuildOutputFolder(apiExtPath);
+        if (buildOutputFolder) return buildOutputFolder;
+
+        // TODO: remove the legacy `builtin/<name>.cdix` folders once every extension uses vite-plugin-extension-packager
         const plainExtPath = join(rootExtPath, 'builtin', `${directory.name}.cdix`);
-        return existsSync(plainExtPath)
-          ? plainExtPath
-          : join(rootExtPath, 'packages', 'extension', 'builtin', `${directory.name}.cdix`);
+        return existsSync(plainExtPath) ? plainExtPath : join(apiExtPath, 'builtin', `${directory.name}.cdix`);
       });
+  }
+
+  /**
+   * @returns the `dist` folder of the extension when it is a self-contained extension folder (it has a package.json,
+   * emitted by vite-plugin-extension-packager), undefined otherwise
+   */
+  protected getBuildOutputFolder(extensionFolder: string): string | undefined {
+    const buildOutputFolder = join(extensionFolder, 'dist');
+    return existsSync(join(buildOutputFolder, 'package.json')) ? buildOutputFolder : undefined;
   }
 }
