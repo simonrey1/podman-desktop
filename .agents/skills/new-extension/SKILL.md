@@ -126,7 +126,7 @@ node_modules/
   "private": true,
   "engines": { "node": ">=22.0.0", "npm": ">=11.0.0" },
   "scripts": {
-    "build": "concurrently \"npm run -w packages/frontend build\" \"npm run -w packages/backend build\"",
+    "build": "npm run -w packages/frontend build && npm run -w packages/backend build",
     "watch": "concurrently \"npm run -w packages/frontend watch\" \"npm run -w packages/backend watch\""
   },
   "devDependencies": {
@@ -162,6 +162,7 @@ This is the **extension manifest** that Podman Desktop reads:
   },
   "devDependencies": {
     "@podman-desktop/api": "^1.26.1",
+    "@podman-desktop/vite-plugin-extension-packager": "^1.32.0",
     "@types/node": "^22"
   }
 }
@@ -193,9 +194,12 @@ This is the **extension manifest** that Podman Desktop reads:
 
 Use `.ts` for type-safe config. The backend builds as a CJS library entry point with `@podman-desktop/api` and all Node builtins externalized.
 
+`extensionPackager` makes `dist/` a self-contained extension: it writes `package.json` (with `main` relative to `dist`) and copies the listed assets, including the built frontend (`media/`) and the `LICENSE` / `README.md` from the repository root. The frontend must be built first (see the root `build` script).
+
 ```ts
 import { join } from 'path';
 import { builtinModules } from 'module';
+import { extensionPackager } from '@podman-desktop/vite-plugin-extension-packager';
 import { defineConfig } from 'vite';
 
 const PACKAGE_ROOT = __dirname;
@@ -204,6 +208,16 @@ export default defineConfig({
   mode: process.env.MODE,
   root: PACKAGE_ROOT,
   envDir: process.cwd(),
+  plugins: [
+    extensionPackager({
+      assets: [
+        'icon.png',
+        'media',
+        { src: '../../LICENSE', dest: 'LICENSE' },
+        { src: '../../README.md', dest: 'README.md' },
+      ],
+    }),
+  ],
   resolve: {
     alias: {
       '/@/': join(PACKAGE_ROOT, 'src') + '/',
@@ -428,14 +442,6 @@ The frontend can also send messages back to the backend using `acquirePodmanDesk
 ## Step 4 — Containerfile (multi-package)
 
 ```dockerfile
-FROM scratch AS builder
-COPY packages/backend/dist/ /extension/dist
-COPY packages/backend/package.json /extension/
-COPY packages/backend/media/ /extension/media
-COPY packages/backend/icon.png /extension/
-COPY LICENSE /extension/
-COPY README.md /extension/
-
 FROM scratch
 
 LABEL org.opencontainers.image.title="{displayName}" \
@@ -443,10 +449,10 @@ LABEL org.opencontainers.image.title="{displayName}" \
       org.opencontainers.image.vendor="{publisher}" \
       io.podman-desktop.api.version=">= 1.26.0"
 
-COPY --from=builder /extension /extension
+COPY packages/backend/dist/ /extension/
 ```
 
-The OCI image copies from `packages/backend/` (the extension manifest lives there), plus the `media/` folder that contains the built frontend assets.
+`packages/backend/dist/` is a self-contained extension thanks to `extensionPackager` (manifest, bundle, icon, `media/`, `LICENSE`, `README.md`), so a single `COPY` is enough.
 
 ---
 
@@ -461,6 +467,7 @@ After building, verify:
 
 - `packages/backend/dist/extension.js` exists (the backend)
 - `packages/backend/media/index.html` exists (the built frontend)
+- `packages/backend/dist/` contains `package.json` (with `"main": "./extension.js"`), `icon.png`, `media/index.html`, `LICENSE` and `README.md` (the self-contained extension copied in the image)
 
 ---
 

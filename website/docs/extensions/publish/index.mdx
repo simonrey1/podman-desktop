@@ -43,7 +43,26 @@ To enable users to install your extension from the catalog, push your extension 
 
    `io.podman-desktop.api.version=">= 0.12.0"` sets the minimal Podman Desktop version that the extension requires to run.
 
-1. Copy the extension assembly, including the metadata, icon, and production binary, to the `/extension` folder inside the image:
+1. Copy the extension assembly, including the metadata, icon, and production binary, to the `/extension` folder inside the image.
+
+   If your extension builds with Vite, add the `@podman-desktop/vite-plugin-extension-packager` plugin to make the `dist` folder a self-contained extension: it writes `package.json` (with `main` relative to `dist`), `README.md`, `LICENSE` and the listed assets into `dist`:
+
+   ```ts title="vite.config.ts"
+   import { extensionPackager } from '@podman-desktop/vite-plugin-extension-packager';
+
+   export default defineConfig({
+     plugins: [extensionPackager({ assets: ['icon.png'] })],
+     // ...
+   });
+   ```
+
+   Then copy the `dist` folder only:
+
+   ```dockerfile
+   COPY dist/ /extension/
+   ```
+
+   Without the plugin, copy each file:
 
    ```dockerfile
    COPY package.json /extension/
