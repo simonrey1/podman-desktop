@@ -16,9 +16,11 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
+import { extensionPackager } from '@podman-desktop/vite-plugin-extension-packager';
 import { mergeConfig } from 'vite';
 import baseConfig from '../vite.base.config';
 
 export default mergeConfig(baseConfig, {
   root: __dirname,
+  plugins: [extensionPackager({ assets: ['icon.png', 'kube.woff2'] })],
 });

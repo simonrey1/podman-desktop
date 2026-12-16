@@ -17,11 +17,13 @@
  ***********************************************************************/
 
 import { join } from 'node:path';
+import { extensionPackager } from '@podman-desktop/vite-plugin-extension-packager';
 import { mergeConfig } from 'vite';
 import baseConfig from '../vite.base.config';
 
 export default mergeConfig(baseConfig, {
   root: __dirname,
+  plugins: [extensionPackager({ assets: ['icon.png', 'kind-icon.woff2', 'logo-dark.png', 'logo-light.png'] })],
   resolve: {
     alias: {
       '/@/': join(__dirname, 'src') + '/',
