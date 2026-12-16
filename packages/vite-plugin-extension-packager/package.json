@@ -1,0 +1,42 @@
+{
+  "name": "@podman-desktop/vite-plugin-extension-packager",
+  "version": "1.32.0-next",
+  "description": "Vite plugin making the build output folder of a Podman Desktop extension a self-contained extension folder",
+  "repository": "https://github.com/podman-desktop/podman-desktop",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "vite-plugin",
+    "podman-desktop",
+    "extension"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "provenance": true,
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
