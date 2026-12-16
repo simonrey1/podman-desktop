@@ -125,7 +125,7 @@ export class PodmanRemoteSshTunnel {
 
     // events from a superseded client are ignored: they must not change the status
     // or schedule a reconnect that would interrupt the current connection
-    client
+    this.#client
       .on('ready', () => {
         if (this.#client !== client) return;
 
@@ -143,7 +143,7 @@ export class PodmanRemoteSshTunnel {
         this.#server = net.createServer(localSocket => {
           // Create a connection to the remote socket via SSH
           try {
-            client.openssh_forwardOutStreamLocal(this.remotePath, (err, remoteSocket) => {
+            this.#client?.openssh_forwardOutStreamLocal(this.remotePath, (err, remoteSocket) => {
               if (err) {
                 localSocket.end();
                 return;
@@ -193,20 +193,20 @@ export class PodmanRemoteSshTunnel {
       })
       .connect(this.#sshConfig);
 
-    client.on('error', err => {
+    this.#client.on('error', err => {
       console.error('SSH connection error:', err);
       if (this.#client !== client) return;
       this.#status = 'unknown';
       this.handleReconnect();
     });
 
-    client.on('end', () => {
+    this.#client.on('end', () => {
       if (this.#client !== client) return;
       this.#status = 'stopped';
       this.handleReconnect();
     });
 
-    client.on('close', () => {
+    this.#client.on('close', () => {
       if (this.#client !== client) return;
       this.#status = 'stopped';
       this.handleReconnect();
