@@ -23,8 +23,8 @@ import type {
 } from '@desktop-framework/extension-api';
 import { z } from 'zod';
 
-import type { IDisposable } from '/@/disposable.js';
-import type { Event } from '/@/event.js';
+import type { IDisposable } from '#/disposable.js';
+import type { Event } from '#/event.js';
 
 const IExperimentalConfigurationSchema = z.object({
   // href to the discussion

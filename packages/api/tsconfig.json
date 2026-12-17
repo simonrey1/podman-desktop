@@ -4,7 +4,7 @@
     "module": "NodeNext",
     "target": "esnext",
     "sourceMap": false,
-    "moduleResolution": "node16",
+    "moduleResolution": "nodenext",
     "strict": true,
     "allowSyntheticDefaultImports": true,
     "isolatedModules": true,
@@ -14,11 +14,7 @@
     "emitDeclarationOnly": false,
     "outDir": "dist",
 
-    "types": ["node"],
-
-    "paths": {
-      "/@/*": ["./src/*"]
-    }
+    "types": ["node"]
   },
   "include": ["src/**/*.ts", "../../types/**/*.d.ts"]
 }

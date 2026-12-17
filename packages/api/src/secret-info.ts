@@ -17,7 +17,7 @@
  ***********************************************************************/
 import type { ContainerProviderConnection } from '@desktop-framework/extension-api';
 
-import type { ProviderContainerConnectionInfo } from '/@/provider-info.js';
+import type { ProviderContainerConnectionInfo } from '#/provider-info.js';
 
 export interface SecretInfo {
   engineId: string;

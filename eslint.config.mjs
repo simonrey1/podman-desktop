@@ -395,7 +395,7 @@ export default [
           patterns: [
             {
               group: ['../**'],
-              message: 'Parent relative imports are not allowed. Use path aliases (e.g. /@/) instead.',
+              message: 'Parent relative imports are not allowed. Use subpath imports (e.g. #/) instead.',
             },
           ],
         },
