@@ -16,14 +16,14 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import type { IConfigurationChangeEvent } from '../configuration/models.js';
-import type { ContributionInfo } from '../contribution-info.js';
-import type { CheckingState, ContextGeneralState } from '../kubernetes-contexts-states.js';
-import type { ForwardConfig } from '../kubernetes-port-forward-model.js';
-import type { NavigationHistoryPushInfo } from '../navigation-history-info.js';
-import type { PinOption } from '../status-bar/pin-option.js';
-import type { SystemOverviewStatusInfo } from '../system-overview-info.js';
-import type { NotificationTaskInfo, TaskInfo } from '../taskInfo.js';
+import type { IConfigurationChangeEvent } from '/@/configuration/models.js';
+import type { ContributionInfo } from '/@/contribution-info.js';
+import type { CheckingState, ContextGeneralState } from '/@/kubernetes-contexts-states.js';
+import type { ForwardConfig } from '/@/kubernetes-port-forward-model.js';
+import type { NavigationHistoryPushInfo } from '/@/navigation-history-info.js';
+import type { PinOption } from '/@/status-bar/pin-option.js';
+import type { SystemOverviewStatusInfo } from '/@/system-overview-info.js';
+import type { NotificationTaskInfo, TaskInfo } from '/@/taskInfo.js';
 
 /**
  * Defines the channels used by the ApiSender to send messages from the main process to the renderer process.

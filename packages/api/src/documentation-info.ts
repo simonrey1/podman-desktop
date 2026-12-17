@@ -19,8 +19,8 @@
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import type { Component } from 'svelte';
 
-import type { NavigationPage } from './navigation-page.js';
-import type { InferredNavigationRequest } from './navigation-request.js';
+import type { NavigationPage } from '/@/navigation-page.js';
+import type { InferredNavigationRequest } from '/@/navigation-request.js';
 
 export interface DocumentationBaseInfo {
   name: string;
