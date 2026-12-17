@@ -16,7 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import type { IDisposable } from '/@/disposable.js';
+import type { IDisposable } from '../disposable.js';
 
 import type { ApiSenderChannelMap } from './api-sender-channel-map.js';
 
