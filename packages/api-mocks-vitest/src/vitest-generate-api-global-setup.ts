@@ -21,7 +21,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import Mustache from 'mustache';
-import typescript from 'typescript';
+import {
+  isClassDeclaration,
+  isFunctionDeclaration,
+  isIdentifier,
+  isMethodDeclaration,
+  isModuleBlock,
+  isModuleDeclaration,
+  isVariableStatement,
+  type Node,
+  type SourceFile,
+  SyntaxKind,
+} from 'typescript/ast';
+import { API } from 'typescript/sync';
 
 type Namespaces = { [key: string]: string[] };
 type Classes = { [key: string]: string[] };
@@ -29,6 +41,9 @@ type Classes = { [key: string]: string[] };
 // The API may be split across several files: follow `/// <reference path="..." />` from the entry file.
 // Files are keyed by their path on disk, because TypeScript normalizes SourceFile.fileName with forward slashes.
 // The references are collected without parsing the files, which is only needed when the mocks are regenerated.
+// Triple-slash directives must start a line, so a line-anchored match is enough.
+const REFERENCE_PATH_REGEX = /^\/\/\/\s*<reference\s+path\s*=\s*(['"])(.+?)\1/gm;
+
 async function readAPIFiles(entryPath: string): Promise<Map<string, string>> {
   const files = new Map<string, string>();
   const visited = new Set<string>();
@@ -39,8 +54,10 @@ async function readAPIFiles(entryPath: string): Promise<Map<string, string>> {
     }
     visited.add(filePath);
     const fileContent = await fs.readFile(filePath, 'utf-8');
-    for (const reference of typescript.preProcessFile(fileContent, true, false).referencedFiles) {
-      await read(path.resolve(path.dirname(filePath), reference.fileName));
+    for (const [, , referencePath] of fileContent.matchAll(REFERENCE_PATH_REGEX)) {
+      if (referencePath) {
+        await read(path.resolve(path.dirname(filePath), referencePath));
+      }
     }
     files.set(filePath, fileContent);
   };
@@ -49,7 +66,7 @@ async function readAPIFiles(entryPath: string): Promise<Map<string, string>> {
   return files;
 }
 
-function extractNamespacesAndClassesFromAPI(sourceFiles: typescript.SourceFile[]): {
+function extractNamespacesAndClassesFromAPI(sourceFiles: SourceFile[]): {
   namespaces: Namespaces;
   classes: Classes;
 } {
@@ -57,23 +74,23 @@ function extractNamespacesAndClassesFromAPI(sourceFiles: typescript.SourceFile[]
   const namespaces: Namespaces = Object.create(null);
   const classes: Classes = {};
 
-  const visit = (node: typescript.Node): void => {
-    if (typescript.isModuleDeclaration(node) && node.name.text) {
+  const visit = (node: Node): void => {
+    if (isModuleDeclaration(node) && node.name.text) {
       if (node.name.text === '@podman-desktop/api') {
-        typescript.forEachChild(node, visit);
+        node.forEachChild(visit);
         return;
       }
 
       const namespaceName = node.name.text;
       const functions: string[] = [];
 
-      if (node.body && typescript.isModuleBlock(node.body)) {
+      if (node.body && isModuleBlock(node.body)) {
         for (const statement of node.body.statements) {
-          if (typescript.isFunctionDeclaration(statement) && statement.name) {
+          if (isFunctionDeclaration(statement) && statement.name) {
             functions.push(statement.name.text);
-          } else if (typescript.isVariableStatement(statement)) {
+          } else if (isVariableStatement(statement)) {
             for (const declaration of statement.declarationList.declarations) {
-              if (typescript.isIdentifier(declaration.name)) {
+              if (isIdentifier(declaration.name)) {
                 functions.push(declaration.name.text);
               }
             }
@@ -87,14 +104,13 @@ function extractNamespacesAndClassesFromAPI(sourceFiles: typescript.SourceFile[]
       }
     }
 
-    if (typescript.isClassDeclaration(node) && node.name) {
-      const modifiers = typescript.getModifiers(node);
-      const isExported = modifiers?.some(m => m.kind === typescript.SyntaxKind.ExportKeyword);
+    if (isClassDeclaration(node) && node.name) {
+      const isExported = node.modifiers?.some(m => m.kind === SyntaxKind.ExportKeyword);
       if (isExported) {
         const className = node.name.text;
         const methods: string[] = [];
         for (const member of node.members) {
-          if (typescript.isMethodDeclaration(member) && member.name && typescript.isIdentifier(member.name)) {
+          if (isMethodDeclaration(member) && member.name && isIdentifier(member.name)) {
             methods.push(member.name.text);
           }
         }
@@ -103,7 +119,7 @@ function extractNamespacesAndClassesFromAPI(sourceFiles: typescript.SourceFile[]
       }
     }
 
-    typescript.forEachChild(node, visit);
+    node.forEachChild(visit);
   };
 
   for (const sourceFile of sourceFiles) {
@@ -154,10 +170,18 @@ export default async function setup(): Promise<void> {
   } catch {
     console.debug(' ⚙️ packages/api-mocks-vitest/src/@podman-desktop/api.ts does not exist yet; generating it now…');
   }
-  const sourceFiles = Array.from(apiFiles, ([filePath, fileContent]) =>
-    typescript.createSourceFile(filePath, fileContent, typescript.ScriptTarget.Latest, true),
-  );
-  const data = extractNamespacesAndClassesFromAPI(sourceFiles);
+  // TypeScript 7 has no in-process parser: the sync API parses through a `tsc --api` child process
+  const api = new API();
+  const retainedFiles = Array.from(apiFiles, ([filePath, fileContent]) => api.createSourceFile(filePath, fileContent));
+  let data: { namespaces: Namespaces; classes: Classes };
+  try {
+    data = extractNamespacesAndClassesFromAPI(retainedFiles.map(retained => retained.sourceFile));
+  } finally {
+    for (const retained of retainedFiles) {
+      retained.dispose();
+    }
+    api.close();
+  }
   const template = await fs.readFile(templatePath, 'utf-8');
   const content = Mustache.render(template, toTemplateData(data));
 

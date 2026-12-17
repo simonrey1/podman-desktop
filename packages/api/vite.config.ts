@@ -21,7 +21,6 @@ import { defineConfig } from 'vite';
 import { chrome } from '../../.electron-vendors.cache.json';
 import { join } from 'node:path';
 import { builtinModules } from 'node:module';
-import dts from 'vite-plugin-dts';
 
 const PACKAGE_ROOT = __dirname;
 
@@ -34,13 +33,6 @@ export default defineConfig({
       '/@/': join(PACKAGE_ROOT, 'src') + '/',
     },
   },
-  plugins: [
-    dts({
-      entryRoot: 'src',
-      outDirs: 'dist',
-      insertTypesEntry: true,
-    }),
-  ],
   build: {
     sourcemap: 'inline',
     target: `chrome${chrome}`,

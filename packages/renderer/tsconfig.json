@@ -1,11 +1,11 @@
 {
   "extends": "@tsconfig/svelte/tsconfig.json",
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "extensions": [".svelte"] }],
   "compilerOptions": {
     "target": "esnext",
     "module": "esnext",
     "strict": true,
     "resolveJsonModule": true,
-    "preserveValueImports": false,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "paths": {

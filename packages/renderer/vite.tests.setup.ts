@@ -21,7 +21,8 @@ import 'vitest-canvas-mock';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import typescript from 'typescript';
+import { isFunctionTypeNode, isInterfaceDeclaration, isPropertySignatureDeclaration, type Node } from 'typescript/ast';
+import { API } from 'typescript/sync';
 import { expect, vi } from 'vitest';
 
 import { EventStore, type EventStoreInfo } from './src/stores/event-store';
@@ -59,35 +60,35 @@ function extractWindowMethods(filePath: string): string[] {
   // Read the content of the .d.ts file
   const fileContent = readFileSync(filePath, 'utf-8');
 
-  // Create a TypeScript SourceFile
-  const sourceFile: typescript.SourceFile = typescript.createSourceFile(
-    filePath,
-    fileContent,
-    typescript.ScriptTarget.Latest,
-    true,
-  );
+  // TypeScript 7 has no in-process parser: the sync API parses through a `tsc --api` child process
+  const api = new API();
+  const retained = api.createSourceFile(filePath, fileContent);
 
   const methodNames: string[] = [];
 
   // Visit each node in the AST
-  const visit = (node: typescript.Node): void => {
+  const visit = (node: Node): void => {
     // Look for the Window interface
     if (
-      typescript.isInterfaceDeclaration(node) &&
+      isInterfaceDeclaration(node) &&
       node.name.text === 'Window' // Target the "Window" interface
     ) {
       for (const member of node.members) {
-        if (typescript.isPropertySignature(member) && member.type && typescript.isFunctionTypeNode(member.type)) {
-          const name = member.name.getText();
-          methodNames.push(name);
+        if (isPropertySignatureDeclaration(member) && member.type && isFunctionTypeNode(member.type)) {
+          methodNames.push(member.name.getText());
         }
       }
     }
 
-    typescript.forEachChild(node, visit);
+    node.forEachChild(visit);
   };
 
-  visit(sourceFile);
+  try {
+    visit(retained.sourceFile);
+  } finally {
+    retained.dispose();
+    api.close();
+  }
 
   return methodNames;
 }

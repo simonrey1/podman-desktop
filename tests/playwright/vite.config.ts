@@ -20,7 +20,6 @@ import { defineConfig } from 'vite';
 
 import { join } from 'node:path';
 import { builtinModules } from 'node:module';
-import dts from 'unplugin-dts/vite';
 
 const PACKAGE_ROOT = __dirname;
 const PACKAGE_NAME = '@podman-desktop/tests-playwright';
@@ -34,11 +33,6 @@ export default defineConfig({
       '/@/': join(PACKAGE_ROOT, 'src') + '/',
     },
   },
-  plugins: [
-    dts({
-      insertTypesEntry: true,
-    }),
-  ],
   build: {
     sourcemap: true,
     target: 'esnext',

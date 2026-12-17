@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "serve": "vite preview",
     "test": "vitest run --coverage --passWithNoTests",
     "test:watch": "vitest watch --coverage --passWithNoTests"
@@ -18,7 +18,7 @@
   "devDependencies": {
     "@podman-desktop/api": "workspace:*",
     "@types/hosted-git-info": "^3.0.5",
-    "vite-plugin-dts": "^5.1.2",
+    "tsc-alias": "^1.9.12",
     "vitest": "^5.1.2"
   },
   "exports": {

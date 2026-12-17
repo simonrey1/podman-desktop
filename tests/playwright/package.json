@@ -16,7 +16,7 @@
   ],
   "license": "Apache-2.0",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "package": "npm run build && npm link && npm pack",
     "test": "echo \"Error: no test specified\" && exit 1",
     "publish:next": "pnpm publish --registry=https://registry.npmjs.org/ --no-git-tag-version --new-version 0.0.1-\"$(date +%s)\"",
@@ -26,8 +26,8 @@
     "@playwright/test": "1.65.2",
     "@types/node": "^24",
     "electron": "45.7.0",
-    "typescript": "^6.0.3",
-    "unplugin-dts": "1.1.2",
+    "tsc-alias": "^1.9.12",
+    "typescript": "7.1.1-rc",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }

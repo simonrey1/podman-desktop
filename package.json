@@ -15,7 +15,7 @@
   "main": "packages/main/dist/index.cjs",
   "scripts": {
     "build": "pnpm run build:core-api && pnpm run build:main && pnpm run build:preload && pnpm run build:preload-docker-extension && pnpm run build:preload-webview && npm run build:preload:types && pnpm run build:ui && pnpm run build:renderer && pnpm run build:extensions",
-    "build:core-api": "cd ./packages/api && vite build",
+    "build:core-api": "cd ./packages/api && pnpm run build",
     "build:main": "cd ./packages/main && vite build",
     "build:extensions": "pnpm run build:extensions:compose && pnpm run build:extensions:docker && pnpm run build:extensions:podman-docker-context && pnpm run build:extensions:podman && pnpm run build:extensions:kubecontext && pnpm run build:extensions:kind && pnpm run build:extensions:registries && pnpm run build:extensions:kubectl-cli",
     "build:extensions:compose": "cd ./extensions/compose && pnpm run build",
@@ -179,7 +179,7 @@
     "minimist": "^1.2.8",
     "msw": "^3.0.10",
     "prettier": "^3.10.3",
-    "typescript": "^6.0.3",
+    "typescript": "7.1.1-rc",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
     "mustache": "^4.2.0",
