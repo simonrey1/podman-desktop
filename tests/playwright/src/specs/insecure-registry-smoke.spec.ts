@@ -16,20 +16,20 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { TaskState } from '/@/model/core/states';
-import { CommandPalette } from '/@/model/pages/command-palette';
-import { ImagesPage } from '/@/model/pages/images-page';
-import { setupInsecureRegistry } from '/@/setupFiles/setup-registry';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { TaskState } from '#/model/core/states.js';
+import { CommandPalette } from '#/model/pages/command-palette.js';
+import { ImagesPage } from '#/model/pages/images-page.js';
+import { setupInsecureRegistry } from '#/setupFiles/setup-registry.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createRegistryAndVerify,
   deleteImage,
   deleteRegistry,
   ensureNoImagesPresentCLI,
   pushImageExpectFailure,
-} from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const SYNC_TIMEOUT = 180_000;
 const POLL_INTERVAL = 2_000;

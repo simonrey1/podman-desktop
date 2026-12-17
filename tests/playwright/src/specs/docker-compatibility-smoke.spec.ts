@@ -16,19 +16,19 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ResourceElementState } from '/@/model/core/states';
-import { DockerCompatibilityPage } from '/@/model/pages/docker-compatibility-page';
-import { PodmanMachineDetails } from '/@/model/pages/podman-machine-details-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementState } from '#/model/core/states.js';
+import { DockerCompatibilityPage } from '#/model/pages/docker-compatibility-page.js';
+import { PodmanMachineDetails } from '#/model/pages/podman-machine-details-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   resetPodmanMachinesFromCLI,
   setDockerCompatibilityFeature,
-} from '/@/utility/operations';
-import { isCI, isRHEL, isWindows } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isCI, isRHEL, isWindows } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const defaultMachine = 'Podman Machine';
 

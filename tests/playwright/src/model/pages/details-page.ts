@@ -18,7 +18,7 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { isMac } from '/@/utility/platform';
+import { isMac } from '#/utility/platform.js';
 
 import { BasePage } from './base-page';
 

@@ -21,12 +21,12 @@ import { copyFile, readFile, unlink } from 'node:fs/promises';
 import { userInfo } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { Preferences } from '/@/model/core/settings/preferences';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { isMac } from '/@/utility/platform';
+import { Preferences } from '#/model/core/settings/preferences.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { isMac } from '#/utility/platform.js';
 
 const MANAGED_PREFERENCES_DIR = '/Library/Managed Preferences';
 const PLIST_FILENAME = 'io.podman_desktop.PodmanDesktop.plist';

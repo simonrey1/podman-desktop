@@ -16,9 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { CommandPalette } from '/@/model/pages/command-palette';
-import { ContainersPage } from '/@/model/pages/containers-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { CommandPalette } from '#/model/pages/command-palette.js';
+import { ContainersPage } from '#/model/pages/containers-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 test.beforeAll(async ({ runner, welcomePage }) => {
   runner.setVideoAndTraceName('search-bar-e2e');

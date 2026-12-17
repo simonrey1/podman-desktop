@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 /** biome-ignore-all lint/complexity/noStaticOnlyClass: <Singleton pattern> */
-import { ChromeDevToolsProtocolRunner } from '/@/runner/chrome-dev-tools-protocol-runner';
-import { ElectronRunner } from '/@/runner/electron-runner';
-import type { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerOptions } from '/@/runner/runner-options';
+import { ChromeDevToolsProtocolRunner } from '#/runner/chrome-dev-tools-protocol-runner.js';
+import { ElectronRunner } from '#/runner/electron-runner.js';
+import type { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
 
 export class RunnerFactory {
   private static _instance: Runner | undefined;

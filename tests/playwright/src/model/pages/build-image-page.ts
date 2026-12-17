@@ -18,8 +18,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ArchitectureType } from '/@/model/core/platforms';
-import { archType } from '/@/utility/platform';
+import { ArchitectureType } from '#/model/core/platforms.js';
+import { archType } from '#/utility/platform.js';
 
 import { BasePage } from './base-page';
 import { ImagesPage } from './images-page';

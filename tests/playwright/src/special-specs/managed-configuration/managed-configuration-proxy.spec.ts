@@ -18,9 +18,9 @@
 
 import { expect as playExpect } from '@playwright/test';
 
-import { ProxyPage } from '/@/model/pages/proxy-page';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { test } from '/@/utility/fixtures';
+import { ProxyPage } from '#/model/pages/proxy-page.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { test } from '#/utility/fixtures.js';
 
 let proxyPage: ProxyPage;
 

@@ -18,8 +18,8 @@
 
 import type { ElectronApplication } from '@playwright/test';
 
-import { ElectronRunner } from '/@/runner/electron-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
+import { ElectronRunner } from '#/runner/electron-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
 
 async function getElectronApp(): Promise<ElectronApplication> {
   const runner = await RunnerFactory.getInstance();

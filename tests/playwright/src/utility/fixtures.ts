@@ -19,13 +19,13 @@
 import type { Page } from '@playwright/test';
 import { test as base } from '@playwright/test';
 
-import { CommandPalette } from '/@/model/pages/command-palette';
-import { WelcomePage } from '/@/model/pages/welcome-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { StatusBar } from '/@/model/workbench/status-bar';
-import type { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
-import { RunnerOptions } from '/@/runner/runner-options';
+import { CommandPalette } from '#/model/pages/command-palette.js';
+import { WelcomePage } from '#/model/pages/welcome-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { StatusBar } from '#/model/workbench/status-bar.js';
+import type { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
 
 export type TestFixtures = {
   runner: Runner;

@@ -20,22 +20,22 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState } from '/@/model/core/states';
-import { PodmanVirtualizationProviders } from '/@/model/core/types';
-import { CreateMachinePage } from '/@/model/pages/create-machine-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState } from '#/model/core/states.js';
+import { PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { CreateMachinePage } from '#/model/pages/create-machine-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
   handlePodmanConfirmationDialogs,
   resetPodmanMachinesFromCLI,
-} from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
-import { getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup, waitUntil } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
+import { getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup, waitUntil } from '#/utility/wait.js';
 
 const RESOURCE_NAME = 'podman';
 const DEFAULT_PODMAN_MACHINE_NAME = 'podman-machine-default';

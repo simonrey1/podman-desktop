@@ -16,16 +16,16 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ResourceElementState } from '/@/model/core/states';
-import { type ContainerInteractiveParams, PodmanVirtualizationProviders } from '/@/model/core/types';
-import { CreateMachinePage } from '/@/model/pages/create-machine-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer, deleteImage, deletePod, deletePodmanMachine, deleteVolume } from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
-import { getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup, waitUntil, waitWhile } from '/@/utility/wait';
+import { ResourceElementState } from '#/model/core/states.js';
+import { type ContainerInteractiveParams, PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { CreateMachinePage } from '#/model/pages/create-machine-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer, deleteImage, deletePod, deletePodmanMachine, deleteVolume } from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
+import { getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup, waitUntil, waitWhile } from '#/utility/wait.js';
 
 const secondMachineVisibleName = 'podman-machine-second';
 const secondMachineDisplayName = 'Podman Machine second';

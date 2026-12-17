@@ -18,9 +18,9 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { KubernetesResourceAttributes, KubernetesResources } from '/@/model/core/types';
-import { withMockedOpenFileDialog } from '/@/utility/dialog';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { KubernetesResourceAttributes, KubernetesResources } from '#/model/core/types.js';
+import { withMockedOpenFileDialog } from '#/utility/dialog.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { KubernetesResourceDetailsPage } from './kubernetes-resource-details-page';
 import { MainPage } from './main-page';

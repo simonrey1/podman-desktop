@@ -19,8 +19,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { withMockedSaveFileDialog } from '/@/utility/dialog';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { withMockedSaveFileDialog } from '#/utility/dialog.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { DetailsPage } from './details-page';
 import { ImageEditPage } from './image-edit-page';

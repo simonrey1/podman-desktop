@@ -18,9 +18,9 @@
 
 import { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { BasePage } from '/@/model/pages/base-page';
-import { TasksPage } from '/@/model/pages/tasks-page';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { BasePage } from '#/model/pages/base-page.js';
+import { TasksPage } from '#/model/pages/tasks-page.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 export class StatusBar extends BasePage {
   readonly content: Locator;

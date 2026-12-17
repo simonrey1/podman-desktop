@@ -18,15 +18,15 @@
 
 import type { Locator, Page } from '@playwright/test';
 
-import { ResourceElementState } from '/@/model/core/states';
-import { PodmanMachinePrivileges } from '/@/model/core/types';
-import { PodmanMachineDetails } from '/@/model/pages/podman-machine-details-page';
-import { PodmanOnboardingPage } from '/@/model/pages/podman-onboarding-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourceCreationPage } from '/@/model/pages/resource-creation-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementState } from '#/model/core/states.js';
+import { PodmanMachinePrivileges } from '#/model/core/types.js';
+import { PodmanMachineDetails } from '#/model/pages/podman-machine-details-page.js';
+import { PodmanOnboardingPage } from '#/model/pages/podman-onboarding-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourceCreationPage } from '#/model/pages/resource-creation-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
@@ -35,10 +35,10 @@ import {
   verifyMachinePrivileges,
   verifyVirtualizationProvider,
   waitForMachineStatus,
-} from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
-import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
+import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const DEFAULT_PODMAN_MACHINE = 'Podman Machine';
 const DEFAULT_PODMAN_MACHINE_VISIBLE = 'podman-machine-default';

@@ -16,13 +16,13 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ContainerState, VolumeState } from '/@/model/core/states';
-import type { ContainerInteractiveParams } from '/@/model/core/types';
-import { ContainerDetailsPage } from '/@/model/pages/container-details-page';
-import { VolumesPage } from '/@/model/pages/volumes-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer, deleteImage, readFileInVolumeFromCLI } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { ContainerState, VolumeState } from '#/model/core/states.js';
+import type { ContainerInteractiveParams } from '#/model/core/types.js';
+import { ContainerDetailsPage } from '#/model/pages/container-details-page.js';
+import { VolumesPage } from '#/model/pages/volumes-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer, deleteImage, readFileInVolumeFromCLI } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const imageToPull = 'ghcr.io/osbuild/bootc-image-builder';
 const imageTag = 'latest';

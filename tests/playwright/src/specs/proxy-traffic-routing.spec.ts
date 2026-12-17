@@ -19,14 +19,14 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ProxyTypes } from '/@/model/core/types';
-import { CLIToolsPage } from '/@/model/pages/cli-tools-page';
-import { KubeContextPage } from '/@/model/pages/kubernetes-context-page';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { ProxyPage } from '/@/model/pages/proxy-page';
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { LoggingProxyServer } from '/@/utility/logging-proxy-server';
+import { ProxyTypes } from '#/model/core/types.js';
+import { CLIToolsPage } from '#/model/pages/cli-tools-page.js';
+import { KubeContextPage } from '#/model/pages/kubernetes-context-page.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { ProxyPage } from '#/model/pages/proxy-page.js';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { LoggingProxyServer } from '#/utility/logging-proxy-server.js';
 
 // This suite verifies that once a proxy is configured, the application actually routes real
 // traffic through it (extension catalog fetch, CLI tool version checks, image pulls, Kubernetes

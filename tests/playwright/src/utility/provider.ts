@@ -16,8 +16,8 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { PodmanVirtualizationProviders } from '/@/model/core/types';
-import { isMac, isWindows } from '/@/utility/platform';
+import { PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { isMac, isWindows } from '#/utility/platform.js';
 
 const PROVIDER_MAP: Record<string, PodmanVirtualizationProviders> = {
   wsl: PodmanVirtualizationProviders.WSL,

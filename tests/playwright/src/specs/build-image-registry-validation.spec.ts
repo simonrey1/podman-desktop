@@ -20,9 +20,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteImage } from '/@/utility/operations';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteImage } from '#/utility/operations.js';
 import {
   backupAuthFile,
   ensureAuthFileExists,
@@ -30,8 +30,8 @@ import {
   injectInvalidCredentials,
   removeRegistryCredentials,
   restoreAuthFile,
-} from '/@/utility/registry-auth-config';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/registry-auth-config.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 // Workaround for https://github.com/podman-desktop/podman-desktop/issues/17610:
 // auth.json must exist before Electron starts, otherwise registry-setup.ts skips

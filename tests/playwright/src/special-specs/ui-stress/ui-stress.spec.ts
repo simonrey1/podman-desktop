@@ -15,8 +15,8 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const numberOfObjects = Number(process.env.OBJECT_NUM) || 100;
 const baselineImageCount = Number(process.env.BASELINE_IMAGE_COUNT) || 0;

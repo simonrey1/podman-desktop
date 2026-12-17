@@ -19,8 +19,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ListOrganizerComponent } from '/@/model/components/list-organizer-component';
-import type { PodmanVirtualizationProviders } from '/@/model/core/types';
+import { ListOrganizerComponent } from '#/model/components/list-organizer-component.js';
+import type { PodmanVirtualizationProviders } from '#/model/core/types.js';
 
 import { BasePage } from './base-page';
 import { PodmanOnboardingPage } from './podman-onboarding-page';

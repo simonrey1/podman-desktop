@@ -18,7 +18,7 @@
 
 import type { Page } from 'playwright';
 
-import { OnboardingPage } from '/@/model/pages/onboarding-page';
+import { OnboardingPage } from '#/model/pages/onboarding-page.js';
 
 export class ComposeOnboardingPage extends OnboardingPage {
   constructor(page: Page) {

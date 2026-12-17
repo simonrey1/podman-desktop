@@ -16,13 +16,13 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { composeExtension } from '/@/model/core/extensions';
-import { CLIToolsPage } from '/@/model/pages/cli-tools-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { SettingsBar } from '/@/model/pages/settings-bar';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { isLinux, isMac } from '/@/utility/platform';
+import { composeExtension } from '#/model/core/extensions.js';
+import { CLIToolsPage } from '#/model/pages/cli-tools-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { SettingsBar } from '#/model/pages/settings-bar.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { isLinux, isMac } from '#/utility/platform.js';
 
 /**
  * `providers.allowUpdate` is set to `["podman-desktop.podman"]` in

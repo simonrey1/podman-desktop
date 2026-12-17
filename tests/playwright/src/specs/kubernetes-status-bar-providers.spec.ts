@@ -16,16 +16,16 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState } from '/@/model/core/states';
-import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '/@/model/core/types';
-import { CreateMachinePage } from '/@/model/pages/create-machine-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { canRunKindTests } from '/@/setupFiles/setup-kind';
-import { createKindCluster, deleteCluster } from '/@/utility/cluster-operations';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState } from '#/model/core/states.js';
+import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { CreateMachinePage } from '#/model/pages/create-machine-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { canRunKindTests } from '#/setupFiles/setup-kind.js';
+import { createKindCluster, deleteCluster } from '#/utility/cluster-operations.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
@@ -33,10 +33,10 @@ import {
   handlePodmanConfirmationDialogs,
   verifyMachinePrivileges,
   verifyVirtualizationProvider,
-} from '/@/utility/operations';
-import { isLinux, isMac } from '/@/utility/platform';
-import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup, waitUntil } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux, isMac } from '#/utility/platform.js';
+import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup, waitUntil } from '#/utility/wait.js';
 
 const podmanProviderName = 'Podman';
 const defaultMachine = 'podman-machine-default';

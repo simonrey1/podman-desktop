@@ -18,9 +18,9 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { PodmanMachinePrivileges } from '/@/model/core/types';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { PodmanMachinePrivileges } from '#/model/core/types.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { ResourceCardPage } from './resource-card-page';
 

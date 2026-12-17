@@ -18,9 +18,9 @@
 
 import type { Page } from '@playwright/test';
 
-import { Preferences } from '/@/model/core/settings/preferences';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { Preferences } from '#/model/core/settings/preferences.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 let preferencesPage: PreferencesPage;
 

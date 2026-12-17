@@ -18,7 +18,7 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { fillTextbox } from '/@/utility/operations';
+import { fillTextbox } from '#/utility/operations.js';
 
 import { CreateClusterBasePage } from './cluster-creation-base-page';
 

@@ -18,13 +18,13 @@
 
 import type { Locator } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState } from '/@/model/core/states';
-import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '/@/model/core/types';
-import { CreateMachinePage } from '/@/model/pages/create-machine-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState } from '#/model/core/states.js';
+import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { CreateMachinePage } from '#/model/pages/create-machine-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
@@ -33,10 +33,10 @@ import {
   verifyMachinePrivileges,
   verifyVirtualizationProvider,
   waitForMachineStatus,
-} from '/@/utility/operations';
-import { isCI, isLinux, isWindows } from '/@/utility/platform';
-import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup, waitUntil } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isCI, isLinux, isWindows } from '#/utility/platform.js';
+import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup, waitUntil } from '#/utility/wait.js';
 
 const DEFAULT_PODMAN_MACHINE_NAME = 'podman-machine-default';
 const RESOURCE_NAME = 'podman';

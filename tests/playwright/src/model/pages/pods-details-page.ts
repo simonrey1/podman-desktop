@@ -19,8 +19,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { PodState } from '/@/model/core/states';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { PodState } from '#/model/core/states.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { DetailsPage } from './details-page';
 import { PodsPage } from './pods-page';

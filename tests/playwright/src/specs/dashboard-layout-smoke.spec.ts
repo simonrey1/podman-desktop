@@ -18,11 +18,11 @@
 
 import type { Locator } from '@playwright/test';
 
-import type { DashboardPage } from '/@/model/pages/dashboard-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { setEnhancedDashboardFeature, waitForDashboardState } from '/@/utility/operations';
+import type { DashboardPage } from '#/model/pages/dashboard-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { setEnhancedDashboardFeature, waitForDashboardState } from '#/utility/operations.js';
 
 const LEARNING_CENTER = 'Learning Center';
 const EXPLORE_FEATURES = 'Explore Features';

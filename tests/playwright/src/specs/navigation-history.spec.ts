@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer } from '/@/utility/operations';
-import { isMac } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer } from '#/utility/operations.js';
+import { isMac } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const testContainerName = 'nav-history-test-container';
 

@@ -15,9 +15,7 @@
 
     "types": ["node"],
 
-    "paths": {
-      "/@/*": ["./src/*"]
-    }
+    "customConditions": ["source"]
   },
   "include": ["src/**/*.ts", "../types/**/*.d.ts", "../../playwright.config.ts", "scripts/*"],
   "exclude": ["node_modules"]

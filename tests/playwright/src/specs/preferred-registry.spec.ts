@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const imageToSearch = 'fedora';
 const defaultPreferred = 'docker.io';

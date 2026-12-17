@@ -19,10 +19,10 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import type { ContainerInteractiveParams } from '/@/model/core/types';
-import { withMockedOpenFileDialog } from '/@/utility/dialog';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { waitUntil, waitWhile } from '/@/utility/wait';
+import type { ContainerInteractiveParams } from '#/model/core/types.js';
+import { withMockedOpenFileDialog } from '#/utility/dialog.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { waitUntil, waitWhile } from '#/utility/wait.js';
 
 import { BuildImagePage } from './build-image-page';
 import type { ContainersPage } from './containers-page';

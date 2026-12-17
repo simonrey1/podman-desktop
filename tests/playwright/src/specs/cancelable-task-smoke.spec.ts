@@ -16,12 +16,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { TaskState } from '/@/model/core/states';
-import { CommandPalette } from '/@/model/pages/command-palette';
-import { ExperimentalPage } from '/@/model/pages/experimental-page';
-import { TasksPage } from '/@/model/pages/tasks-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { TaskState } from '#/model/core/states.js';
+import { CommandPalette } from '#/model/pages/command-palette.js';
+import { ExperimentalPage } from '#/model/pages/experimental-page.js';
+import { TasksPage } from '#/model/pages/tasks-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const longRunningTaskName = 'ghcr.io/podmandesktop-ci/long-task-example:v1.0';
 const taskName = 'Dummy Long Task';

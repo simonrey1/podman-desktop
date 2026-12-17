@@ -21,11 +21,11 @@ import { execSync } from 'node:child_process';
 import type { Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import type { KubernetesResourceState } from '/@/model/core/states';
-import { KubernetesResources } from '/@/model/core/types';
-import { ContainerDetailsPage } from '/@/model/pages/container-details-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import type { KubernetesResourceState } from '#/model/core/states.js';
+import { KubernetesResources } from '#/model/core/types.js';
+import { ContainerDetailsPage } from '#/model/pages/container-details-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 export async function deployContainerToCluster(
   page: Page,

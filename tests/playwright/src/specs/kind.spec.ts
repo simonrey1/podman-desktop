@@ -19,12 +19,12 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ContainerState, ExtensionState, ResourceElementState } from '/@/model/core/states';
-import { type ContainerInteractiveParams, PodmanVirtualizationProviders } from '/@/model/core/types';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { canRunKindTests } from '/@/setupFiles/setup-kind';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ContainerState, ExtensionState, ResourceElementState } from '#/model/core/states.js';
+import { type ContainerInteractiveParams, PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { canRunKindTests } from '#/setupFiles/setup-kind.js';
 import {
   checkClusterResources,
   createKindCluster,
@@ -32,12 +32,12 @@ import {
   deleteClusterFromDetails,
   resourceConnectionAction,
   resourceConnectionActionDetails,
-} from '/@/utility/cluster-operations';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deployContainerToCluster } from '/@/utility/kubernetes';
-import { deleteContainer, deleteImage, ensureCliInstalled } from '/@/utility/operations';
-import { getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/cluster-operations.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deployContainerToCluster } from '#/utility/kubernetes.js';
+import { deleteContainer, deleteImage, ensureCliInstalled } from '#/utility/operations.js';
+import { getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const RESOURCE_NAME: string = 'kind';
 const EXTENSION_LABEL: string = 'podman-desktop.kind';

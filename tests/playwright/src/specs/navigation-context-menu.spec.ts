@@ -18,9 +18,9 @@
 
 import type { Locator } from '@playwright/test';
 
-import { RunnerOptions } from '/@/runner/runner-options';
-import { type CapturedContextMenu, withCapturedContextMenu } from '/@/utility/context-menu';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { type CapturedContextMenu, withCapturedContextMenu } from '#/utility/context-menu.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 const TOGGLEABLE_ITEMS = ['Containers', 'Pods', 'Images', 'Volumes'];
 

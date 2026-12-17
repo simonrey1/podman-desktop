@@ -21,13 +21,13 @@ import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { ContainerState, ImageState } from '/@/model/core/states';
-import type { ContainerInteractiveParams } from '/@/model/core/types';
-import { ContainersPage } from '/@/model/pages/containers-page';
-import { ImageDetailsPage } from '/@/model/pages/image-details-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer, deleteImage } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { ContainerState, ImageState } from '#/model/core/states.js';
+import type { ContainerInteractiveParams } from '#/model/core/types.js';
+import { ContainersPage } from '#/model/pages/containers-page.js';
+import { ImageDetailsPage } from '#/model/pages/image-details-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer, deleteImage } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const imageToPull = 'ghcr.io/linuxcontainers/alpine';
 const imageTag = 'latest';

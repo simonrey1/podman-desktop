@@ -19,17 +19,17 @@
 import type { Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ContainerState, ResourceElementState } from '/@/model/core/states';
-import type { KindClusterOptions } from '/@/model/core/types';
-import { CreateKindClusterPage } from '/@/model/pages/create-kind-cluster-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourceDetailsPage } from '/@/model/pages/resource-details-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { VolumesPage } from '/@/model/pages/volumes-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { StatusBar } from '/@/model/workbench/status-bar';
-import { getVolumeNameForContainer } from '/@/utility/operations';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ContainerState, ResourceElementState } from '#/model/core/states.js';
+import type { KindClusterOptions } from '#/model/core/types.js';
+import { CreateKindClusterPage } from '#/model/pages/create-kind-cluster-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourceDetailsPage } from '#/model/pages/resource-details-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { VolumesPage } from '#/model/pages/volumes-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { StatusBar } from '#/model/workbench/status-bar.js';
+import { getVolumeNameForContainer } from '#/utility/operations.js';
 
 export async function createKindCluster(
   page: Page,

@@ -19,24 +19,24 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect as playExpect, test } from '@playwright/test';
 
-import type { ExtensionInstallConfig } from '/@/model/core/extensions';
+import type { ExtensionInstallConfig } from '#/model/core/extensions.js';
 import {
   bootcExtension,
   extensionInstallConfigs,
   extensionsAllExternalList,
   extensionsInstallationSmokeList,
   openshiftDockerExtension,
-} from '/@/model/core/extensions';
-import { ExtensionState } from '/@/model/core/states';
-import { ExtensionCatalogCardPage } from '/@/model/pages/extension-catalog-card-page';
-import { ExtensionsPage } from '/@/model/pages/extensions-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { WelcomePage } from '/@/model/pages/welcome-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import type { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
-import { isWindows } from '/@/utility/platform';
+} from '#/model/core/extensions.js';
+import { ExtensionState } from '#/model/core/states.js';
+import { ExtensionCatalogCardPage } from '#/model/pages/extension-catalog-card-page.js';
+import { ExtensionsPage } from '#/model/pages/extensions-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { WelcomePage } from '#/model/pages/welcome-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import type { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
+import { isWindows } from '#/utility/platform.js';
 
 let pdRunner: Runner;
 let page: Page;

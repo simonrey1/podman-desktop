@@ -21,19 +21,19 @@ import { dirname, resolve } from 'node:path';
 
 import type { Page } from '@playwright/test';
 
-import { HelpMenuComponent } from '/@/model/components/help-menu-component';
+import { HelpMenuComponent } from '#/model/components/help-menu-component.js';
 import {
   HelpMenuActionKind,
   type HelpMenuItem,
   type HelpMenuWindow,
   type ProductConfiguration,
   type ProductHelpMenuItem,
-} from '/@/model/core/types';
-import { TroubleshootingPage } from '/@/model/pages/troubleshooting-page';
-import { ElectronRunner } from '/@/runner/electron-runner';
-import type { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+} from '#/model/core/types.js';
+import { TroubleshootingPage } from '#/model/pages/troubleshooting-page.js';
+import { ElectronRunner } from '#/runner/electron-runner.js';
+import type { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 let configuredItems: ProductHelpMenuItem[];
 

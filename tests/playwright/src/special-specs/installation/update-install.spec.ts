@@ -22,14 +22,14 @@ import path from 'node:path';
 
 import type { Locator } from '@playwright/test';
 
-import { extensionsExternalList, podmanExtension } from '/@/model/core/extensions';
-import { ExtensionCardPage } from '/@/model/pages/extension-card-page';
-import { ExtensionCatalogCardPage } from '/@/model/pages/extension-catalog-card-page';
-import type { StatusBar } from '/@/model/workbench/status-bar';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { isLinux, isMac, isWindows } from '/@/utility/platform';
+import { extensionsExternalList, podmanExtension } from '#/model/core/extensions.js';
+import { ExtensionCardPage } from '#/model/pages/extension-card-page.js';
+import { ExtensionCatalogCardPage } from '#/model/pages/extension-catalog-card-page.js';
+import type { StatusBar } from '#/model/workbench/status-bar.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { isLinux, isMac, isWindows } from '#/utility/platform.js';
 
 const installExtensions = process.env.INSTALLATION_TYPE === 'custom-extensions' ? true : false;
 const installedExtensionStatus = 'Installed';

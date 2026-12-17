@@ -19,15 +19,15 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { DropdownComponent } from '/@/model/components/dropdown-component';
+import { DropdownComponent } from '#/model/components/dropdown-component.js';
 import {
   matchesProviderVariant,
   PodmanVirtualizationProviders,
   PodmanVirtualizationProviderVariants,
-} from '/@/model/core/types';
-import { BasePage } from '/@/model/pages/base-page';
-import { isWindows } from '/@/utility/platform';
-import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '/@/utility/provider';
+} from '#/model/core/types.js';
+import { BasePage } from '#/model/pages/base-page.js';
+import { isWindows } from '#/utility/platform.js';
+import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '#/utility/provider.js';
 
 export class MachineCreationForm extends BasePage {
   readonly podmanMachineConfiguration: Locator;

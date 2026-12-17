@@ -20,12 +20,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { APPLICATION_DATA_SUBDIRECTORIES } from '/@/model/core/data-subdirectories';
-import { ElectronRunner } from '/@/runner/electron-runner';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { isMac, isWindows } from '/@/utility/platform';
+import { APPLICATION_DATA_SUBDIRECTORIES } from '#/model/core/data-subdirectories.js';
+import { ElectronRunner } from '#/runner/electron-runner.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { isMac, isWindows } from '#/utility/platform.js';
 
 // Only meaningful against a real installed artifact: skips the PODMAN_DESKTOP_HOME_DIR
 // sandbox (see RunnerOptions.useDefaultHomeDirectory) so the real product.json-derived

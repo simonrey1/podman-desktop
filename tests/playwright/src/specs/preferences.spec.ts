@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { Preferences } from '/@/model/core/settings/preferences';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import type { SettingsBar } from '/@/model/pages/settings-bar';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { Preferences } from '#/model/core/settings/preferences.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import type { SettingsBar } from '#/model/pages/settings-bar.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 const preferencesTestString = 'this text should persist through page change';
 const defaultScrollback = 1000;

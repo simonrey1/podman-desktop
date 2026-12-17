@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { isCI, isLinux } from '/@/utility/platform';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { isCI, isLinux } from '#/utility/platform.js';
 
 test.skip(isLinux, 'Podman installation is not supported on Linux');
 

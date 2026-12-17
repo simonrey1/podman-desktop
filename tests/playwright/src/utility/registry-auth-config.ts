@@ -21,7 +21,7 @@ import fsPromises from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import { isLinux, isMac, isWindows } from '/@/utility/platform';
+import { isLinux, isMac, isWindows } from '#/utility/platform.js';
 
 export type ContainerAuthConfigEntry = {
   [key: string]: {

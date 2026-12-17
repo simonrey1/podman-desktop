@@ -16,12 +16,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { CLIToolsPage } from '/@/model/pages/cli-tools-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { SettingsBar } from '/@/model/pages/settings-bar';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { isLinux, isMac } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { CLIToolsPage } from '#/model/pages/cli-tools-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { SettingsBar } from '#/model/pages/settings-bar.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { isLinux, isMac } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 let settingsBar: SettingsBar;
 let cliToolsPage: CLIToolsPage;

@@ -16,13 +16,13 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { Preferences } from '/@/model/core/settings/preferences';
-import { ContainerState } from '/@/model/core/states';
-import type { ContainerInteractiveParams } from '/@/model/core/types';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer, deleteImage } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { Preferences } from '#/model/core/settings/preferences.js';
+import { ContainerState } from '#/model/core/states.js';
+import type { ContainerInteractiveParams } from '#/model/core/types.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer, deleteImage } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const imageToPull = 'ghcr.io/linuxcontainers/alpine';
 const imageTag = 'latest';

@@ -19,10 +19,10 @@
 import type { Locator } from '@playwright/test';
 import { expect as playExpect } from '@playwright/test';
 
-import { Preferences } from '/@/model/core/settings/preferences';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { test } from '/@/utility/fixtures';
+import { Preferences } from '#/model/core/settings/preferences.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { test } from '#/utility/fixtures.js';
 
 let preferencesPage: PreferencesPage;
 

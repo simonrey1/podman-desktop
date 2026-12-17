@@ -19,8 +19,8 @@
 import type { ElectronApplication } from '@playwright/test';
 import { expect as playExpect } from '@playwright/test';
 
-import { ElectronRunner } from '/@/runner/electron-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
+import { ElectronRunner } from '#/runner/electron-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
 
 type TestGlobal = typeof globalThis & {
   __capturedContextMenu?: Electron.Menu;

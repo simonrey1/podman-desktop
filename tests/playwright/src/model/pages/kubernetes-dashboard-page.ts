@@ -19,7 +19,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect as playExpect } from '@playwright/test';
 
-import { KubernetesResources } from '/@/model/core/types';
+import { KubernetesResources } from '#/model/core/types.js';
 
 import { MainPage } from './main-page';
 

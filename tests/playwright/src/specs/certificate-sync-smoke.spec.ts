@@ -16,11 +16,11 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { MachineCreationForm } from '/@/model/pages/forms/machine-creation-form';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { isLinux } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { MachineCreationForm } from '#/model/pages/forms/machine-creation-form.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { isLinux } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const RESOURCE_NAME = 'podman';
 

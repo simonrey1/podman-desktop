@@ -19,8 +19,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const CONTAINERFILE_PATH = fileURLToPath(new URL('../../resources/staged_build.yaml', import.meta.url));
 const BUILD_CONTEXT_DIR = path.resolve(path.dirname(CONTAINERFILE_PATH), '..');

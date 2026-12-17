@@ -24,9 +24,9 @@ import type { ElectronApplication, JSHandle, Page } from '@playwright/test';
 import { _electron as electron } from '@playwright/test';
 import type { BrowserWindow } from 'electron';
 
-import { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
-import type { RunnerOptions } from '/@/runner/runner-options';
+import { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
+import type { RunnerOptions } from '#/runner/runner-options.js';
 
 type WindowState = {
   isVisible: boolean;

@@ -20,10 +20,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ExtensionState } from '/@/model/core/states';
-import type { ExtensionDetailsPage } from '/@/model/pages/extension-details-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ExtensionState } from '#/model/core/states.js';
+import type { ExtensionDetailsPage } from '#/model/pages/extension-details-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

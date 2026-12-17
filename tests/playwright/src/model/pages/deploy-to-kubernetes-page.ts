@@ -17,7 +17,7 @@
  ***********************************************************************/
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import type { DeployPodOptions } from '/@/model/core/types';
+import type { DeployPodOptions } from '#/model/core/types.js';
 
 import { BasePage } from './base-page';
 

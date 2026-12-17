@@ -18,9 +18,9 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { DetailsPage } from '/@/model/pages/details-page';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { DetailsPage } from '#/model/pages/details-page.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 export class ResourceDetailsPage extends DetailsPage {
   readonly resourceStatus: Locator;

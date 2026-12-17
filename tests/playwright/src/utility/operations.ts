@@ -21,23 +21,23 @@ import { execSync } from 'node:child_process';
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState } from '/@/model/core/states';
-import type { PodmanVirtualizationProviders } from '/@/model/core/types';
-import { matchesProviderVariant, PodmanMachinePrivileges } from '/@/model/core/types';
-import { CLIToolsPage } from '/@/model/pages/cli-tools-page';
-import type { DashboardPage } from '/@/model/pages/dashboard-page';
-import { ExperimentalPage } from '/@/model/pages/experimental-page';
-import type { PodmanMachineDetails } from '/@/model/pages/podman-machine-details-page';
-import { PreferencesPage } from '/@/model/pages/preferences-page';
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { VolumeDetailsPage } from '/@/model/pages/volume-details-page';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { isLinux } from '/@/utility/platform';
-import { waitUntil, waitWhile } from '/@/utility/wait';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState } from '#/model/core/states.js';
+import type { PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { matchesProviderVariant, PodmanMachinePrivileges } from '#/model/core/types.js';
+import { CLIToolsPage } from '#/model/pages/cli-tools-page.js';
+import type { DashboardPage } from '#/model/pages/dashboard-page.js';
+import { ExperimentalPage } from '#/model/pages/experimental-page.js';
+import type { PodmanMachineDetails } from '#/model/pages/podman-machine-details-page.js';
+import { PreferencesPage } from '#/model/pages/preferences-page.js';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { VolumeDetailsPage } from '#/model/pages/volume-details-page.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { isLinux } from '#/utility/platform.js';
+import { waitUntil, waitWhile } from '#/utility/wait.js';
 
 /**
  * Stop and delete container defined by its name

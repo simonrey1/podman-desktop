@@ -16,17 +16,17 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ImagesPage } from '/@/model/pages/images-page';
-import { canTestRegistry, setupRegistry } from '/@/setupFiles/setup-registry';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ImagesPage } from '#/model/pages/images-page.js';
+import { canTestRegistry, setupRegistry } from '#/setupFiles/setup-registry.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createRegistryAndVerify,
   deleteImage,
   deleteRegistry,
   ensureNoImagesPresentCLI,
   removeRegistryAndVerify,
-} from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const helloContainer = 'ghcr.io/podmandesktop-ci/hello';
 let registryUrl: string;

@@ -21,8 +21,8 @@ import { dirname, join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test } from '@playwright/test';
 
-import { RunnerOptions } from '/@/runner/runner-options';
-import { isLinux } from '/@/utility/platform';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { isLinux } from '#/utility/platform.js';
 
 const MAX_CONSOLE_MESSAGES = 1_000;
 

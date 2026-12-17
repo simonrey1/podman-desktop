@@ -22,10 +22,10 @@ import * as path from 'node:path';
 
 import { expect as playExpect } from '@playwright/test';
 
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { test } from '/@/utility/fixtures';
-import { isLinux } from '/@/utility/platform';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { test } from '#/utility/fixtures.js';
+import { isLinux } from '#/utility/platform.js';
 
 let registriesPage: RegistriesPage;
 

@@ -19,7 +19,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect as playExpect } from '@playwright/test';
 
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { BasePage } from './base-page';
 

@@ -19,8 +19,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { TaskState } from '/@/model/core/states';
-import { StatusBar } from '/@/model/workbench/status-bar';
+import { TaskState } from '#/model/core/states.js';
+import { StatusBar } from '#/model/workbench/status-bar.js';
 
 import { ExtensionCardPage } from './extension-card-page';
 import { ExtensionCatalogCardPage } from './extension-catalog-card-page';

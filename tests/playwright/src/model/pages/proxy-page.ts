@@ -18,8 +18,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect as playExpect, test } from '@playwright/test';
 
-import { ProxyElementId, ProxyLabel, ProxyTypes } from '/@/model/core/types';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { ProxyElementId, ProxyLabel, ProxyTypes } from '#/model/core/types.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { SettingsPage } from './settings-page';
 

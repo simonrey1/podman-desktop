@@ -19,9 +19,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { APPLICATION_DATA_SUBDIRECTORIES } from '/@/model/core/data-subdirectories';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { APPLICATION_DATA_SUBDIRECTORIES } from '#/model/core/data-subdirectories.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 test.beforeAll(async ({ page, runner, welcomePage }) => {
   runner.setVideoAndTraceName('data-directory-structure-e2e');

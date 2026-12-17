@@ -19,8 +19,8 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ContainerState } from '/@/model/core/states';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { ContainerState } from '#/model/core/states.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { BuildImagePage } from './build-image-page';
 import { ContainerDetailsPage } from './container-details-page';

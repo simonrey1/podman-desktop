@@ -19,9 +19,9 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { VolumeState } from '/@/model/core/states';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { waitUntil, waitWhile } from '/@/utility/wait';
+import { VolumeState } from '#/model/core/states.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { waitUntil, waitWhile } from '#/utility/wait.js';
 
 import { CreateVolumePage } from './create-volume-page';
 import { MainPage } from './main-page';

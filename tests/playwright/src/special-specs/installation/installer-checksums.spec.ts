@@ -19,8 +19,8 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { calculateInstallerChecksum, getInstallerChecksum, getInstallerPaths } from '/@/utility/installer-checksums';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { calculateInstallerChecksum, getInstallerChecksum, getInstallerPaths } from '#/utility/installer-checksums.js';
 
 const checksumPath = process.env.TEST_INSTALLER_CHECKSUMS;
 const installerPath = process.env.TEST_INSTALLER_PATH;

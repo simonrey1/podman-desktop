@@ -16,11 +16,11 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { DashboardPage } from '/@/model/pages/dashboard-page';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { createPodmanMachineFromCLI } from '/@/utility/operations';
-import { isMac } from '/@/utility/platform';
+import { DashboardPage } from '#/model/pages/dashboard-page.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { createPodmanMachineFromCLI } from '#/utility/operations.js';
+import { isMac } from '#/utility/platform.js';
 
 let rateLimitReachedFlag = false;
 let composeOnboardingStatusText: string | undefined;

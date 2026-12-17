@@ -19,9 +19,9 @@
 import test, { expect as playExpect } from '@playwright/test';
 import type { Locator, Page } from 'playwright';
 
-import { Registries } from '/@/model/core/settings/registries';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { waitUntil } from '/@/utility/wait';
+import { Registries } from '#/model/core/settings/registries.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { waitUntil } from '#/utility/wait.js';
 
 import { SettingsPage } from './settings-page';
 

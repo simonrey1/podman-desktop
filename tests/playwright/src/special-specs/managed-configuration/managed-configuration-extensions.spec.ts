@@ -18,9 +18,9 @@
 
 import { expect as playExpect } from '@playwright/test';
 
-import type { ExtensionsPage } from '/@/model/pages/extensions-page';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { test } from '/@/utility/fixtures';
+import type { ExtensionsPage } from '#/model/pages/extensions-page.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { test } from '#/utility/fixtures.js';
 
 let extensionsPage: ExtensionsPage;
 

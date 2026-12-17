@@ -19,7 +19,7 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { waitWhile } from '/@/utility/wait';
+import { waitWhile } from '#/utility/wait.js';
 
 import { BasePage } from './base-page';
 import { DashboardPage } from './dashboard-page';

@@ -21,15 +21,15 @@ import { fileURLToPath } from 'node:url';
 
 import type { Page } from '@playwright/test';
 
-import { KubernetesResourceState } from '/@/model/core/states';
-import { KubernetesResources } from '/@/model/core/types';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourceCreationPage } from '/@/model/pages/resource-creation-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { canRunKindTests } from '/@/setupFiles/setup-kind';
-import { createKindCluster, deleteCluster } from '/@/utility/cluster-operations';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { KubernetesResourceState } from '#/model/core/states.js';
+import { KubernetesResources } from '#/model/core/types.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourceCreationPage } from '#/model/pages/resource-creation-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { canRunKindTests } from '#/setupFiles/setup-kind.js';
+import { createKindCluster, deleteCluster } from '#/utility/cluster-operations.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   applyKubernetesYaml,
   checkDeploymentReplicasInfo,
@@ -37,9 +37,9 @@ import {
   createKubernetesResource,
   deleteKubernetesResource,
   editDeploymentYamlFile,
-} from '/@/utility/kubernetes';
-import { deletePod, ensureCliInstalled } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/kubernetes.js';
+import { deletePod, ensureCliInstalled } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const CLUSTER_NAME: string = 'kind-cluster';
 const CLUSTER_CREATION_TIMEOUT: number = 300_000;

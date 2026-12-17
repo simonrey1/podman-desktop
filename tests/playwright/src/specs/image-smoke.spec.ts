@@ -21,12 +21,12 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ArchitectureType } from '/@/model/core/platforms';
-import { ImageState } from '/@/model/core/states';
-import { ImageDetailsPage } from '/@/model/pages/image-details-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { ensureNoImagesPresentCLI, untagImagesFromPodman } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { ArchitectureType } from '#/model/core/platforms.js';
+import { ImageState } from '#/model/core/states.js';
+import { ImageDetailsPage } from '#/model/pages/image-details-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { ensureNoImagesPresentCLI, untagImagesFromPodman } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const helloContainer = 'ghcr.io/podmandesktop-ci/hello';
 const imageList = ['quay.io/podman/image1', 'quay.io/podman/image2'];

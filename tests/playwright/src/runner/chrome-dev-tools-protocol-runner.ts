@@ -23,10 +23,10 @@ import { join } from 'node:path';
 import type { Browser, Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
 
-import { Runner } from '/@/runner/podman-desktop-runner';
-import { RunnerFactory } from '/@/runner/runner-factory';
-import type { RunnerOptions } from '/@/runner/runner-options';
-import { waitUntil } from '/@/utility/wait';
+import { Runner } from '#/runner/podman-desktop-runner.js';
+import { RunnerFactory } from '#/runner/runner-factory.js';
+import type { RunnerOptions } from '#/runner/runner-options.js';
+import { waitUntil } from '#/utility/wait.js';
 
 interface CDPOptions {
   executablePath: string;

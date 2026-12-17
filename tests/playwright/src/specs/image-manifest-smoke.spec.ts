@@ -21,18 +21,18 @@ import { fileURLToPath } from 'node:url';
 
 import type { Page } from '@playwright/test';
 
-import { ArchitectureType } from '/@/model/core/platforms';
-import type { ImagesPage } from '/@/model/pages/images-page';
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { canTestRegistry, setupRegistry } from '/@/setupFiles/setup-registry';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteImage, deleteRegistry, ensureNoImagesPresentCLI } from '/@/utility/operations';
-import { archType, isCI, isRHEL, isWindows } from '/@/utility/platform';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { ArchitectureType } from '#/model/core/platforms.js';
+import type { ImagesPage } from '#/model/pages/images-page.js';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { canTestRegistry, setupRegistry } from '#/setupFiles/setup-registry.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteImage, deleteRegistry, ensureNoImagesPresentCLI } from '#/utility/operations.js';
+import { archType, isCI, isRHEL, isWindows } from '#/utility/platform.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const architectures: string[] = [ArchitectureType.AMD64, ArchitectureType.ARM64];
 const imageNameSimple: string = 'manifest-test-simple';

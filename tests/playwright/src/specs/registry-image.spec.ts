@@ -16,12 +16,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { RegistriesPage } from '/@/model/pages/registries-page';
-import { SettingsBar } from '/@/model/pages/settings-bar';
-import { canTestRegistry, setupRegistry } from '/@/setupFiles/setup-registry';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteImage, deleteRegistry } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { RegistriesPage } from '#/model/pages/registries-page.js';
+import { SettingsBar } from '#/model/pages/settings-bar.js';
+import { canTestRegistry, setupRegistry } from '#/setupFiles/setup-registry.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteImage, deleteRegistry } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 let registryUrl: string;
 let registryUsername: string;

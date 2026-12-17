@@ -16,7 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { removeFolderIfExists } from '/@/utility/cleanup';
+import { removeFolderIfExists } from '#/utility/cleanup.js';
 
 let setupCalled = false;
 let teardownCalled = false;

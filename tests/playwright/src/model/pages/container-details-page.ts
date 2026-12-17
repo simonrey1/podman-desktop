@@ -19,9 +19,9 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ContainerState } from '/@/model/core/states';
-import { withMockedSaveFileDialog } from '/@/utility/dialog';
-import { handleConfirmationDialog } from '/@/utility/operations';
+import { ContainerState } from '#/model/core/states.js';
+import { withMockedSaveFileDialog } from '#/utility/dialog.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
 
 import { ContainersPage } from './containers-page';
 import { DeployToKubernetesPage } from './deploy-to-kubernetes-page';

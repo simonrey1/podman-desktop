@@ -19,9 +19,9 @@
 import type { Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { SystemOverviewState } from '/@/model/core/states';
-import { NavigationBar } from '/@/model/workbench/navigation';
-import { createPodmanMachineFromCLI, resetPodmanMachinesFromCLI } from '/@/utility/operations';
+import { SystemOverviewState } from '#/model/core/states.js';
+import { NavigationBar } from '#/model/workbench/navigation.js';
+import { createPodmanMachineFromCLI, resetPodmanMachinesFromCLI } from '#/utility/operations.js';
 
 export async function wait(
   waitFunction: () => Promise<boolean>,

@@ -19,10 +19,10 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { KubernetesResourceState } from '/@/model/core/states';
-import { KubernetesResources } from '/@/model/core/types';
-import { createKindCluster, deleteCluster } from '/@/utility/cluster-operations';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { KubernetesResourceState } from '#/model/core/states.js';
+import { KubernetesResources } from '#/model/core/types.js';
+import { createKindCluster, deleteCluster } from '#/utility/cluster-operations.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   checkKubernetesResourceState,
   configurePortForwarding,
@@ -32,9 +32,9 @@ import {
   monitorPodStatusInClusterContainer,
   verifyLocalPortResponse,
   verifyPortForwardingConfiguration,
-} from '/@/utility/kubernetes';
-import { deleteContainer, deleteImage, ensureCliInstalled } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/kubernetes.js';
+import { deleteContainer, deleteImage, ensureCliInstalled } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const CLUSTER_NAME: string = 'kind-cluster';
 const CLUSTER_CREATION_TIMEOUT: number = 300_000;

@@ -18,9 +18,9 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import type { KindClusterOptions } from '/@/model/core/types';
-import { withMockedOpenFileDialog } from '/@/utility/dialog';
-import { fillTextbox } from '/@/utility/operations';
+import type { KindClusterOptions } from '#/model/core/types.js';
+import { withMockedOpenFileDialog } from '#/utility/dialog.js';
+import { fillTextbox } from '#/utility/operations.js';
 
 import { CreateClusterBasePage } from './cluster-creation-base-page';
 

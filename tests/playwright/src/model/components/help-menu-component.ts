@@ -18,7 +18,7 @@
 
 import type { Locator, Page } from '@playwright/test';
 
-import { StatusBar } from '/@/model/workbench/status-bar';
+import { StatusBar } from '#/model/workbench/status-bar.js';
 
 export class HelpMenuComponent {
   readonly helpButton: Locator;

@@ -18,7 +18,7 @@
 import type { Locator, Page } from '@playwright/test';
 import test, { expect as playExpect } from '@playwright/test';
 
-import { ExtensionState } from '/@/model/core/states';
+import { ExtensionState } from '#/model/core/states.js';
 
 import { BasePage } from './base-page';
 import { ExtensionDetailsPage } from './extension-details-page';

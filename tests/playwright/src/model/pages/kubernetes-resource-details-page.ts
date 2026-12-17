@@ -18,9 +18,9 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import { KubernetesResourceState } from '/@/model/core/states';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { isMac } from '/@/utility/platform';
+import { KubernetesResourceState } from '#/model/core/states.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { isMac } from '#/utility/platform.js';
 
 import { DetailsPage } from './details-page';
 

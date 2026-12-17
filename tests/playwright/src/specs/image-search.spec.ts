@@ -16,9 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { ensureNoImagesPresentCLI } from '/@/utility/operations';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { ensureNoImagesPresentCLI } from '#/utility/operations.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const imageToSearch = 'ghcr.io/linuxcontainers/alpine';
 const httpdImage = 'docker.io/httpd';

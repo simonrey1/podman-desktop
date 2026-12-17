@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { CommandPalette } from '/@/model/pages/command-palette';
-import { DashboardPage } from '/@/model/pages/dashboard-page';
-import { ImagesPage } from '/@/model/pages/images-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { CommandPalette } from '#/model/pages/command-palette.js';
+import { DashboardPage } from '#/model/pages/dashboard-page.js';
+import { ImagesPage } from '#/model/pages/images-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 test.beforeAll(async ({ runner, welcomePage }) => {
   runner.setVideoAndTraceName('navigation-history-smoke-e2e');

@@ -16,10 +16,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { handleConfirmationDialog } from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { handleConfirmationDialog } from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
 
 test.skip(isLinux, 'Applicaton update is not supported on Linux');
 

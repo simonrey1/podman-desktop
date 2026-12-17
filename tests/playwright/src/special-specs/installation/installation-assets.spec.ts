@@ -20,8 +20,8 @@ import { readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 
-import defaultAssets from '/@/model/core/installation-assets.json' with { type: 'json' };
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import defaultAssets from '#/model/core/installation-assets.json' with { type: 'json' };
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   findInstallationAssets,
   getInstallationPaths,
@@ -29,7 +29,7 @@ import {
   type InstalledProduct,
   isAssetExpected,
   parseInstallationAssets,
-} from '/@/utility/installation-assets';
+} from '#/utility/installation-assets.js';
 
 // Load rules during discovery so each asset has its own test case in reports.
 const input: unknown = process.env.TEST_INSTALLATION_ASSETS

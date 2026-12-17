@@ -18,23 +18,23 @@
 
 import type { Page } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState, SystemOverviewState } from '/@/model/core/states';
-import { CreateDummyK8sClusterPage } from '/@/model/pages/create-dummy-k8s-cluster-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState, SystemOverviewState } from '#/model/core/states.js';
+import { CreateDummyK8sClusterPage } from '#/model/pages/create-dummy-k8s-cluster-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
   resetPodmanMachinesFromCLI,
   setEnhancedDashboardFeature,
   waitForDashboardState,
-} from '/@/utility/operations';
-import { isLinux } from '/@/utility/platform';
-import { getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux } from '#/utility/platform.js';
+import { getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const PODMAN_MACHINE_NAME: string = 'podman-machine-default';
 const PODMAN_MACHINE_VISIBLE_NAME: string = 'Podman Machine';

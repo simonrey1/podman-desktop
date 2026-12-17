@@ -19,11 +19,11 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { extensionInstallConfigs, podmanQuadletExtension } from '/@/model/core/extensions';
-import type { ExtensionDetailsPage } from '/@/model/pages/extension-details-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { RunnerOptions } from '/@/runner/runner-options';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { extensionInstallConfigs, podmanQuadletExtension } from '#/model/core/extensions.js';
+import type { ExtensionDetailsPage } from '#/model/pages/extension-details-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { RunnerOptions } from '#/runner/runner-options.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 const PROFILE_FOLDER = 'extension-auto-update';
 const AUTO_UPDATE_DISABLED_KEY = 'extensions.autoUpdateDisabled';

@@ -20,15 +20,15 @@ import * as os from 'node:os';
 
 import type { Page } from '@playwright/test';
 
-import { ResourceElementActions } from '/@/model/core/operations';
-import { ResourceElementState } from '/@/model/core/states';
-import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '/@/model/core/types';
-import { PodmanMachineDetails } from '/@/model/pages/podman-machine-details-page';
-import { PodmanOnboardingPage } from '/@/model/pages/podman-onboarding-page';
-import { ResourceConnectionCardPage } from '/@/model/pages/resource-connection-card-page';
-import { ResourcesPage } from '/@/model/pages/resources-page';
-import type { NavigationBar } from '/@/model/workbench/navigation';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { ResourceElementActions } from '#/model/core/operations.js';
+import { ResourceElementState } from '#/model/core/states.js';
+import { PodmanMachinePrivileges, PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { PodmanMachineDetails } from '#/model/pages/podman-machine-details-page.js';
+import { PodmanOnboardingPage } from '#/model/pages/podman-onboarding-page.js';
+import { ResourceConnectionCardPage } from '#/model/pages/resource-connection-card-page.js';
+import { ResourcesPage } from '#/model/pages/resources-page.js';
+import type { NavigationBar } from '#/model/workbench/navigation.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 import {
   createPodmanMachineFromCLI,
   deletePodmanMachine,
@@ -36,10 +36,10 @@ import {
   verifyMachinePrivileges,
   verifyVirtualizationProvider,
   waitForMachineStatus,
-} from '/@/utility/operations';
-import { isLinux, isWindows } from '/@/utility/platform';
-import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+} from '#/utility/operations.js';
+import { isLinux, isWindows } from '#/utility/platform.js';
+import { getDefaultVirtualizationProvider, getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const PODMAN_MACHINE_NAME = 'podman-machine-default';
 const PODMAN_MACHINE_VISIBLE_NAME = 'Podman Machine';

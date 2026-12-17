@@ -18,8 +18,8 @@
 
 import test, { expect as playExpect, type Locator, type Page } from '@playwright/test';
 
-import type { ContainerInteractiveParams } from '/@/model/core/types';
-import { waitWhile } from '/@/utility/wait';
+import type { ContainerInteractiveParams } from '#/model/core/types.js';
+import { waitWhile } from '#/utility/wait.js';
 
 import { BasePage } from './base-page';
 import { ContainerDetailsPage } from './container-details-page';

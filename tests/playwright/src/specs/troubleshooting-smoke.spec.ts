@@ -16,9 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { TroubleshootingPage } from '/@/model/pages/troubleshooting-page';
-import { StatusBar } from '/@/model/workbench/status-bar';
-import { expect as playExpect, test } from '/@/utility/fixtures';
+import { TroubleshootingPage } from '#/model/pages/troubleshooting-page.js';
+import { StatusBar } from '#/model/workbench/status-bar.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
 
 test.beforeAll(async ({ runner, welcomePage }) => {
   runner.setVideoAndTraceName('troubleshooting-e2e');

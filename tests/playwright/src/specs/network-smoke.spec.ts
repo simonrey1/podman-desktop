@@ -16,13 +16,13 @@
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
 
-import { ContainerState } from '/@/model/core/states';
-import { PodmanVirtualizationProviders } from '/@/model/core/types';
-import { NetworksPage } from '/@/model/pages/networks-page';
-import { expect as playExpect, test } from '/@/utility/fixtures';
-import { deleteContainer, deleteImage, deleteNetwork, isPodmanCliVersionAtLeast } from '/@/utility/operations';
-import { getVirtualizationProvider } from '/@/utility/provider';
-import { waitForPodmanMachineStartup } from '/@/utility/wait';
+import { ContainerState } from '#/model/core/states.js';
+import { PodmanVirtualizationProviders } from '#/model/core/types.js';
+import { NetworksPage } from '#/model/pages/networks-page.js';
+import { expect as playExpect, test } from '#/utility/fixtures.js';
+import { deleteContainer, deleteImage, deleteNetwork, isPodmanCliVersionAtLeast } from '#/utility/operations.js';
+import { getVirtualizationProvider } from '#/utility/provider.js';
+import { waitForPodmanMachineStartup } from '#/utility/wait.js';
 
 const defaultNetworkName = 'bridge';
 const testNetworkName = 'e2e-test-network';
